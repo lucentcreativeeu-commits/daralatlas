@@ -57,15 +57,20 @@ async function supabaseFetch(path, options = {}) {
 // ── Properties ──
 async function getProperties(req, res) {
   const { type, intent, min, max, sort, limit = 50, offset = 0 } = req.query;
-  let qs = `select=*&limit=${limit}&offset=${offset}`;
-  if (type && type !== 'all') qs += `&type=eq.${type}`;
-  if (intent && intent !== 'all') qs += `&intent=eq.${intent}`;
-  if (min) qs += `&price=gte.${min}`;
-  if (max) qs += `&price=lte.${max}`;
+  const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 50, 1), 100);
+  const safeOffset = Math.max(parseInt(offset, 10) || 0, 0);
+
+  let qs = `select=*&limit=${safeLimit}&offset=${safeOffset}`;
+  if (type && type !== 'all') qs += `&type=eq.${encodeURIComponent(type)}`;
+  if (intent && intent !== 'all') qs += `&intent=eq.${encodeURIComponent(intent)}`;
+  if (min && !Number.isNaN(Number(min))) qs += `&price=gte.${Number(min)}`;
+  if (max && !Number.isNaN(Number(max))) qs += `&price=lte.${Number(max)}`;
+
   if (sort === 'price-asc') qs += `&order=price.asc`;
   else if (sort === 'price-desc') qs += `&order=price.desc`;
   else if (sort === 'area') qs += `&order=area.desc`;
   else qs += `&order=created_at.desc`;
+
   const data = await supabaseFetch(`properties?${qs}`);
   return res.json(data || []);
 }
@@ -73,7 +78,7 @@ async function getProperties(req, res) {
 async function getProperty(req, res) {
   const { slug } = req.query;
   if (!slug) return res.status(400).json({ error: 'slug required' });
-  const data = await supabaseFetch(`properties?slug=eq.${slug}&select=*`);
+  const data = await supabaseFetch(`properties?slug=eq.${encodeURIComponent(slug)}&select=*`);
   if (!data || !data.length) return res.status(404).json({ error: 'Not found' });
   return res.json(data[0]);
 }
