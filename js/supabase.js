@@ -165,6 +165,7 @@ async function cloudinarySign(req, res) {
 
 // ── Auth guard (simple admin token check) ──
 function requireAdmin(req) {
+  if (process.env.DEMO_MODE === 'true') return; // demo: admin open without password
   const token = req.headers.authorization?.replace('Bearer ', '');
   if (token !== process.env.ADMIN_SECRET) throw new Error('Unauthorized');
 }
