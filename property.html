@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loading… — Lucent Estate</title>
+<title>Loading… — Dar El Atlas</title>
 <meta name="description" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
@@ -182,13 +182,35 @@ body{font-family:var(--font-sans);background:var(--c-bg);color:var(--c-ink);font
   .similar-section{padding:0 20px 40px}
   .detail-subnav{padding:0 20px}
 }
+
+/* ── Polish: subtle Apple-style details ── */
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(168,124,79,.25)}
+.btn,.icon-btn,.nav-item,.lang-btn,.nav-links a,.modal-close{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease),opacity .2s var(--ease)}
+.btn:active,.icon-btn:active{transform:scale(.97)}
+.btn-primary{box-shadow:0 1px 2px rgba(17,17,16,.14),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn-primary:hover{box-shadow:0 4px 12px rgba(17,17,16,.16)}
+:focus-visible{outline:2px solid rgba(168,124,79,.6);outline-offset:2px;border-radius:6px}
+.form-field input,.form-field textarea,.form-field select{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--c-ink);box-shadow:0 0 0 4px rgba(17,17,16,.06)}
+.toast{backdrop-filter:blur(12px);transition:transform .35s var(--ease),opacity .3s var(--ease)}
+.overlay{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.modal-box,.modal{box-shadow:0 30px 80px rgba(0,0,0,.28)}
+*{scrollbar-width:thin;scrollbar-color:rgba(17,17,16,.18) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(17,17,16,.16);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+img{-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.nav{background:rgba(245,243,238,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom-color:rgba(17,17,16,.07)}
+.sidebar-card{box-shadow:0 1px 2px rgba(17,17,16,.04),0 8px 24px rgba(17,17,16,.04)}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <nav class="nav">
-  <a class="nav-logo" href="/">Lucent</a>
+  <a class="nav-logo" href="/">Dar El Atlas</a>
   <div class="nav-breadcrumb">
     <a href="/">Listings</a>
     <span>›</span>
@@ -315,7 +337,7 @@ window.toggleSave = () => {
 
 window.shareProperty = () => {
   if (navigator.share) {
-    navigator.share({ title: property?.title || 'Lucent Estate', url: location.href });
+    navigator.share({ title: property?.title || 'Dar El Atlas', url: location.href });
   } else {
     navigator.clipboard.writeText(location.href).then(() => toast('Link copied to clipboard'));
   }
@@ -340,7 +362,7 @@ const observer = new IntersectionObserver(entries => {
 
 // ─── Render property ───
 function renderProperty(p) {
-  document.title = `${p.title || p.address} — Lucent Estate`;
+  document.title = `${p.title || p.address} — Dar El Atlas`;
   document.querySelector('meta[name=description]').content = p.description || '';
   document.getElementById('breadcrumb-city').textContent = p.city || p.address;
 
@@ -445,7 +467,7 @@ function renderProperty(p) {
         <div class="agency-row">
           <div class="agency-mark">${agencyInitial}</div>
           <div class="agency-info">
-            <div class="name">${p.agency || 'Lucent Estate'}</div>
+            <div class="name">${p.agency || 'Dar El Atlas'}</div>
             <div class="sub">Verified Agency ★</div>
           </div>
         </div>
