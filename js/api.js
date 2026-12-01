@@ -59,7 +59,7 @@ export const auth = {
 };
 
 // ── Cloudinary upload helper ──
-export async function uploadToCloudinary(file, onProgress) {
+async function cloudinaryUpload(file, onProgress) {
   const sign = await api.admin.getCloudinarySign();
   const fd = new FormData();
   fd.append('file', file);
@@ -80,4 +80,34 @@ export async function uploadToCloudinary(file, onProgress) {
     xhr.onerror = () => reject(new Error('Network error'));
     xhr.send(fd);
   });
+}
+
+// Demo-friendly: if Cloudinary isn't configured, resize the image in the browser
+// and store it inline so uploaded photos still show up on the site.
+function fileToDataUrl(file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read image'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image'));
+      img.onload = () => {
+        const max = 1200;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        if (onProgress) onProgress(1);
+        resolve(c.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+export async function uploadToCloudinary(file, onProgress) {
+  try { return await cloudinaryUpload(file, onProgress); }
+  catch { return fileToDataUrl(file, onProgress); }
 }
