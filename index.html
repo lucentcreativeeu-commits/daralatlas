@@ -207,6 +207,36 @@ footer{background:var(--c-ink);color:rgba(255,255,255,.58);padding:52px 36px 28p
   .hero-search select,.hero-search input{width:100%}
   footer{padding:38px 18px 22px}
 }
+
+/* ── Polish: subtle Apple-style details ── */
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+::selection{background:rgba(168,124,79,.25)}
+.btn,.icon-btn,.nav-item,.lang-btn,.nav-links a,.modal-close{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease),opacity .2s var(--ease)}
+.btn:active,.icon-btn:active{transform:scale(.97)}
+.btn-primary{box-shadow:0 1px 2px rgba(17,17,16,.14),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn-primary:hover{box-shadow:0 4px 12px rgba(17,17,16,.16)}
+:focus-visible{outline:2px solid rgba(168,124,79,.6);outline-offset:2px;border-radius:6px}
+.form-field input,.form-field textarea,.form-field select{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--c-ink);box-shadow:0 0 0 4px rgba(17,17,16,.06)}
+.toast{backdrop-filter:blur(12px);transition:transform .35s var(--ease),opacity .3s var(--ease)}
+.overlay{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.modal-box,.modal{box-shadow:0 30px 80px rgba(0,0,0,.28)}
+*{scrollbar-width:thin;scrollbar-color:rgba(17,17,16,.18) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(17,17,16,.16);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+img{-webkit-user-drag:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.nav.scrolled{background:rgba(244,241,234,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom-color:rgba(17,17,16,.07)}
+.prop-card{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.prop-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
+.card-img{overflow:hidden}
+.card-img img{transition:transform .8s var(--ease)}
+.prop-card:hover .card-img img{transform:scale(1.04)}
+.fav-btn{transition:transform .25s var(--ease),background-color .2s}
+.fav-btn:hover{transform:scale(1.08)}.fav-btn:active{transform:scale(.92)}
+.hero-search{backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.filter-intent button{transition:all .25s var(--ease)}
 </style>
 </head>
 <body>
