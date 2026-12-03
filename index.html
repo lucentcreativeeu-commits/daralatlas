@@ -459,6 +459,7 @@
 
           <div id="nav-links" class="hidden md:flex items-center gap-0.5 text-[13px] font-normal">
             <a href="#work" onclick="closeLegalPage()" data-i18n="nav_work" class="nav-trigger-btn px-3 py-1.5 rounded-lg">Work</a>
+            <a href="portfolio/" data-i18n="nav_portfolio" class="nav-trigger-btn px-3 py-1.5 rounded-lg">Portfolio</a>
             
             <button type="button" id="btn-mega-platform" aria-expanded="false" onclick="toggleMegaMenu('platform')"
               class="nav-trigger-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg">
@@ -538,6 +539,7 @@
       <div id="mobile-menu" class="nav-mega-panel is-closed md:hidden mt-2 rounded-2xl p-4">
         <div class="flex flex-col space-y-1 text-[14px]">
           <a href="#work" onclick="closeMobileMenu()" data-i18n="nav_work" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Work</a>
+          <a href="portfolio/" onclick="closeMobileMenu()" data-i18n="nav_portfolio" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Portfolio</a>
           <a href="#control" onclick="closeMobileMenu()" data-i18n="nav_demo" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Live Demo</a>
           <a href="#process" onclick="closeMobileMenu()" data-i18n="process_eyebrow" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">How We Work</a>
           <a href="#pricing" onclick="closeMobileMenu()" data-i18n="nav_pricing" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Pricing</a>
@@ -671,6 +673,9 @@
           <p data-i18n="work_subtitle" class="mt-4 text-lg text-[#86868B] leading-relaxed">
             Clear DZD and Centimes pricing, instant Wilaya search, and one-tap WhatsApp inquiries.
           </p>
+          <a href="portfolio/" data-i18n="work_full_portfolio" class="inline-flex mt-5 text-[14px] font-medium text-sky-300 hover:text-sky-200 transition-colors">
+            View full portfolio
+          </a>
         </div>
 
         <div class="reveal mt-10 inline-flex flex-wrap gap-1 p-1 rounded-2xl sm:rounded-full bg-white/[0.05] border border-white/[0.08]" role="tablist">
@@ -1039,6 +1044,7 @@
               <p data-i18n="footer_col_platform" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#6E7687]">Platform</p>
               <ul class="space-y-2.5 text-[#D1D5DB]">
                 <li><a href="#work" data-i18n="footer_link_work" class="hover:text-white transition-colors">Selected Work</a></li>
+                <li><a href="portfolio/" data-i18n="footer_link_portfolio" class="hover:text-white transition-colors">Full Portfolio</a></li>
                 <li><a href="#control" data-i18n="footer_link_control" class="hover:text-white transition-colors">Admin Control</a></li>
                 <li><a href="#process" data-i18n="footer_link_process" class="hover:text-white transition-colors">How We Work</a></li>
                 <li><a href="#pricing" data-i18n="footer_link_pricing" class="hover:text-white transition-colors">Pricing</a></li>
@@ -1342,6 +1348,7 @@
     const i18n = {
       en: {
         nav_work: 'Work',
+        nav_portfolio: 'Portfolio',
         nav_platform: 'Platform',
         nav_studio: 'Studio',
         nav_pricing: 'Pricing',
@@ -1420,6 +1427,8 @@
         footer_tagline: 'Bespoke digital architecture and property management systems for Algerian real estate agencies.',
         footer_col_platform: 'Platform',
         footer_link_work: 'Selected Work',
+        footer_link_portfolio: 'Full Portfolio',
+        work_full_portfolio: 'View full portfolio',
         footer_link_control: 'Admin Control',
         footer_link_process: 'How We Work',
         footer_link_pricing: 'Pricing',
@@ -1486,6 +1495,7 @@
       },
       fr: {
         nav_work: 'Réalisations',
+        nav_portfolio: 'Portfolio',
         nav_platform: 'Plateforme',
         nav_studio: 'Studio',
         nav_pricing: 'Tarifs',
@@ -1564,6 +1574,8 @@
         footer_tagline: 'Architecture digitale sur mesure et systèmes de gestion immobilière pour les agences en Algérie.',
         footer_col_platform: 'Plateforme',
         footer_link_work: 'Réalisations',
+        footer_link_portfolio: 'Portfolio complet',
+        work_full_portfolio: 'Voir le portfolio complet',
         footer_link_control: 'Espace Admin',
         footer_link_process: 'Notre Méthode',
         footer_link_pricing: 'Tarifs',
@@ -1630,6 +1642,7 @@
       },
       ar: {
         nav_work: 'أعمالنا',
+        nav_portfolio: 'معرض الأعمال',
         nav_platform: 'المنصة',
         nav_studio: 'الاستوديو',
         nav_pricing: 'الأسعار',
@@ -1708,6 +1721,8 @@
         footer_tagline: 'هندسة رقمية مخصصة وأنظمة إدارة عقارية للوكالات العقارية في الجزائر.',
         footer_col_platform: 'المنصة',
         footer_link_work: 'أعمال مختارة',
+        footer_link_portfolio: 'معرض الأعمال الكامل',
+        work_full_portfolio: 'عرض معرض الأعمال الكامل',
         footer_link_control: 'لوحة التحكم',
         footer_link_process: 'كيف نعمل',
         footer_link_pricing: 'الأسعار',

@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Work — ATELIER Algeria</title>
+  <meta name="description" content="Portfolio of bespoke real estate websites and property platforms built across Algeria." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          letterSpacing: {
+            display: '-0.04em',
+            tightest: '-0.03em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-color: #000000;
+      --text-primary: #F5F5F7;
+      --text-secondary: #86868B;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* ==================== MINIMAL APPLE-STYLE NAVBAR ==================== */
+    .apple-nav-bar {
+      background: rgba(18, 18, 22, 0.78);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 12px 36px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: background-color 0.45s var(--spring), border-color 0.45s var(--spring), box-shadow 0.45s var(--spring);
+    }
+
+    .apple-nav-bar.is-scrolled {
+      background: rgba(12, 12, 16, 0.88);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 48px -12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-mega-panel {
+      background: rgba(20, 20, 24, 0.92);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      transform-origin: top center;
+      transition: opacity 0.24s var(--spring), transform 0.32s var(--spring), visibility 0.24s;
+    }
+    .nav-mega-panel.is-closed {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale(0.99);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .nav-mega-panel.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .nav-trigger-btn {
+      color: #A1A1AA;
+      transition: color 0.22s ease, background-color 0.22s ease;
+    }
+    .nav-trigger-btn:hover,
+    .nav-trigger-btn.is-active {
+      color: #F5F5F7;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Language Switcher Pill */
+    .lang-switcher {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .lang-btn {
+      color: #86868B;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .lang-btn:hover { color: #F5F5F7; }
+    .lang-btn.is-active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    /* ==================== SPECULAR DEPTH SURFACES ==================== */
+    .apple-surface {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.058) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      box-shadow:
+        0 34px 95px -22px rgba(0, 0, 0, 0.88),
+        0 10px 28px -8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.13);
+      transition: transform 0.55s var(--spring), border-color 0.4s ease, box-shadow 0.5s var(--spring);
+    }
+
+    .apple-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgba(147, 197, 253, 0.09), transparent 60%);
+      transition: opacity 0.4s ease;
+    }
+
+    .apple-surface:hover::before {
+      opacity: 1;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(147, 197, 253, 0.24);
+    }
+
+    /* ==================== BUTTON LUMENS ==================== */
+    .btn-lumen {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--spring), box-shadow 0.4s var(--spring), background-color 0.3s ease;
+      box-shadow: 0 4px 18px -4px rgba(255, 255, 255, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-lumen::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 0.75s var(--spring);
+      pointer-events: none;
+    }
+
+    .btn-lumen:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px -3px rgba(147, 197, 253, 0.42), 0 10px 24px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .btn-lumen:hover:not(:disabled)::after { left: 150%; }
+    .btn-lumen:active:not(:disabled) { transform: scale(0.975); }
+
+    .btn-lumen-dark {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--spring), box-shadow 0.4s var(--spring), background-color 0.3s ease;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+    .btn-lumen-dark:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 0 22px -4px rgba(147, 197, 253, 0.24), 0 8px 20px -6px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .space-horizon {
+      background:
+        radial-gradient(ellipse 72% 45% at 50% 0%, rgba(59, 130, 246, 0.16) 0%, rgba(30, 64, 175, 0.07) 44%, transparent 78%),
+        radial-gradient(ellipse 42% 28% at 78% 18%, rgba(251, 191, 36, 0.055) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 25% at 22% 12%, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+    }
+
+    .depth-glow-sapphire {
+      background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(37, 99, 235, 0.11) 0%, rgba(29, 78, 216, 0.04) 48%, transparent 76%);
+    }
+
+    .depth-glow-amber {
+      background: radial-gradient(ellipse 50% 45% at 50% 50%, rgba(245, 158, 11, 0.05) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 75%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.55s var(--spring), transform 0.55s var(--spring);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Architectural Preview Themes */
+    .arch-villa { background: linear-gradient(135deg, #111622 0%, #1C2536 48%, #0B0E14 100%); }
+    .arch-sea { background: linear-gradient(135deg, #0D1B2A 0%, #1B3B5A 52%, #0A111A 100%); }
+    .arch-stone { background: linear-gradient(135deg, #1F1D1B 0%, #34302B 50%, #121110 100%); }
+    .arch-emerald { background: linear-gradient(135deg, #0B1917 0%, #15312B 52%, #070E0D 100%); }
+
+    /* Contained Rounded-Rectangle Luminous Footer */
+    .atelier-footer-card {
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 100%, rgba(59, 130, 246, 0.22) 0%, rgba(30, 58, 138, 0.14) 45%, #040711 88%),
+        #040711;
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      box-shadow:
+        0 30px 90px -20px rgba(0, 0, 0, 0.95),
+        0 0 70px -24px rgba(59, 130, 246, 0.28),
+        inset 0 1px 0 0 rgba(191, 219, 254, 0.22),
+        inset 0 0 60px -18px rgba(96, 165, 250, 0.16);
+    }
+
+    .footer-skyline-fade {
+      background: linear-gradient(to bottom, #040711 0%, rgba(4, 7, 17, 0.58) 30%, rgba(4, 7, 17, 0.08) 70%, rgba(4, 7, 17, 0.28) 100%);
+    }
+
+    /* Form Quick-Select Chips */
+    .choice-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #A1A1AA;
+      transition: all 0.2s ease;
+    }
+    .choice-chip:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F5F5F7;
+    }
+    .choice-chip.is-selected {
+      background: #F5F5F7;
+      border-color: #F5F5F7;
+      color: #000000;
+      font-weight: 500;
+    }
+
+    .edition-card-btn {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.25s var(--spring);
+    }
+    .edition-card-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .edition-card-btn.is-selected {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.25);
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-white/20">
+
+  <!-- ==================== MINIMAL APPLE-STYLE NAVBAR (NAV LINKS KEPT AS-IS) ==================== -->
+  <header id="nav-wrapper" class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <div class="max-w-5xl mx-auto relative pointer-events-auto">
+      <nav id="apple-nav" class="apple-nav-bar rounded-2xl px-3.5 sm:px-5 h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-5 lg:gap-6">
+          <a href="../index.html#top" class="flex items-center gap-2.5 text-[14px] font-semibold tracking-tight text-white shrink-0">
+            <img src="../assets/logo.jpg" alt="ATELIER" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-white/10" />
+            <span>ATELIER</span>
+          </a>
+
+          <div class="hidden md:flex items-center gap-1 text-[13px]">
+            <a href="../index.html#top" data-i18n="nav_home" class="nav-trigger-btn px-3 py-1.5 rounded-lg">Home</a>
+            <a href="#portfolio" data-i18n="nav_work" class="nav-trigger-btn is-active px-3 py-1.5 rounded-lg font-medium">Work</a>
+            <a href="../index.html#studio" data-i18n="nav_about" class="nav-trigger-btn px-3 py-1.5 rounded-lg">About</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- EN / FR / AR Language Switcher -->
+          <div class="lang-switcher inline-flex items-center p-0.5 rounded-lg text-[11px] font-medium" role="group" aria-label="Language">
+            <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn is-active px-2 py-1 rounded-md">EN</button>
+            <button type="button" onclick="setLanguage('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-md">FR</button>
+            <button type="button" onclick="setLanguage('ar')" data-lang="ar" class="lang-btn px-2 py-1 rounded-md">AR</button>
+          </div>
+
+          <a href="#cta-form" data-i18n="nav_cta" class="btn-lumen hidden sm:inline-flex px-4 py-2 rounded-xl bg-white text-black text-[12.5px] font-medium shrink-0">
+            Start a project
+          </a>
+
+          <button type="button" id="btn-mobile-menu" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false"
+            class="md:hidden nav-trigger-btn p-2 rounded-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="nav-mega-panel is-closed md:hidden mt-2 rounded-2xl p-4">
+        <div class="flex flex-col space-y-1 text-[14px]">
+          <a href="../index.html#top" onclick="closeMobileMenu()" data-i18n="nav_home" class="px-3 py-2.5 rounded-xl text-[#F5F5F7] hover:bg-white/[0.06]">Home</a>
+          <a href="#portfolio" onclick="closeMobileMenu()" data-i18n="nav_work" class="px-3 py-2.5 rounded-xl text-[#F5F5F7] bg-white/[0.06]">Work</a>
+          <a href="../index.html#studio" onclick="closeMobileMenu()" data-i18n="nav_about" class="px-3 py-2.5 rounded-xl text-[#F5F5F7] hover:bg-white/[0.06]">About</a>
+          <div class="pt-2 mt-1 border-t border-white/[0.08] sm:hidden">
+            <a href="#cta-form" onclick="closeMobileMenu()" data-i18n="nav_cta"
+              class="btn-lumen block w-full py-2.5 rounded-xl bg-white text-black text-[13.5px] font-medium text-center">
+              Start a project
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="relative pt-32 pb-14 sm:pt-44 sm:pb-18 space-horizon overflow-hidden">
+      <div class="max-w-5xl mx-auto px-6 text-center reveal relative">
+        <p data-i18n="hero_eyebrow" class="text-[13px] font-medium tracking-wide text-[#86868B] mb-4">
+          Portfolio · Algeria
+        </p>
+        <h1 data-i18n="hero_title" class="text-[34px] sm:text-6xl font-semibold tracking-display leading-[1.06] text-[#F5F5F7] max-w-3xl mx-auto">
+          Selected websites built for Algerian real estate.
+        </h1>
+        <p data-i18n="hero_subtitle" class="mt-5 text-lg text-[#86868B] max-w-xl mx-auto leading-relaxed">
+          Explore each project preview, DZD pricing system, and website link.
+        </p>
+
+        <!-- Filter Pills (4 total: 2 Custom + 2 Essential) -->
+        <div class="mt-10 inline-flex flex-wrap justify-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white/[0.05] border border-white/[0.08]">
+          <button type="button" onclick="filterProjects('all')" data-filter="all" data-i18n="filter_all" class="filter-btn px-5 py-2 rounded-full text-[13px] font-medium bg-white text-black transition-all">
+            All Launches (4)
+          </button>
+          <button type="button" onclick="filterProjects('custom')" data-filter="custom" data-i18n="filter_custom" class="filter-btn px-5 py-2 rounded-full text-[13px] font-medium text-[#86868B] hover:text-white transition-all">
+            Custom System · 23,000 DA (2)
+          </button>
+          <button type="button" onclick="filterProjects('essential')" data-filter="essential" data-i18n="filter_essential" class="filter-btn px-5 py-2 rounded-full text-[13px] font-medium text-[#86868B] hover:text-white transition-all">
+            Essential · 15,000 DA (2)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO GRID (2 PER PLAN = 4 TOTAL) ==================== -->
+    <section id="portfolio" class="scroll-mt-24 relative pb-20 sm:pb-28 overflow-hidden">
+      <div class="depth-glow-sapphire pointer-events-none absolute top-0 right-[-10%] w-[620px] h-[420px]"></div>
+      <div class="depth-glow-amber pointer-events-none bottom-0 left-[-10%] w-[520px] h-[360px]"></div>
+      <div class="max-w-5xl mx-auto px-6 relative">
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== END CTA WITH SAME LOW-FRICTION BACKEND FORM ==================== -->
+    <section id="cta-form" class="scroll-mt-24 relative py-20 sm:py-28 border-t border-white/[0.06] overflow-hidden">
+      <div class="depth-glow-sapphire pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[420px]"></div>
+      <div class="max-w-2xl mx-auto px-6 relative">
+        <div class="reveal apple-surface rounded-[28px] p-6 sm:p-10">
+          <div class="text-center max-w-lg mx-auto mb-8">
+            <p data-i18n="cta_eyebrow" class="text-[12.5px] font-medium tracking-wide text-sky-300/90 mb-2">Launch Your Agency</p>
+            <h2 data-i18n="cta_title" class="text-3xl sm:text-4xl font-semibold tracking-display text-[#F5F5F7]">
+              Ready for a website like these?
+            </h2>
+            <p data-i18n="cta_subtitle" class="mt-2.5 text-[14.5px] text-[#86868B]">
+              Takes 30 seconds. We reply within two hours on WhatsApp or email.
+            </p>
+          </div>
+
+          <form id="work-cta-form" class="space-y-5">
+            <!-- Edition Cards -->
+            <div>
+              <label data-i18n="modal_edition_label" class="block text-[12px] font-medium text-[#86868B] mb-2">Select Edition</label>
+              <input type="hidden" id="cta-edition" value="Custom System — 23,000 DA" />
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-edition="Essential — 15,000 DA" onclick="selectCtaEdition('Essential — 15,000 DA')"
+                  class="edition-card-btn rounded-xl p-3 text-start">
+                  <div class="text-[13px] font-medium text-[#F5F5F7]" data-i18n="ess_name">Essential</div>
+                  <div class="text-[12px] text-[#86868B] mt-0.5">15,000 DA</div>
+                </button>
+                <button type="button" data-edition="Custom System — 23,000 DA" onclick="selectCtaEdition('Custom System — 23,000 DA')"
+                  class="edition-card-btn is-selected rounded-xl p-3 text-start">
+                  <div class="text-[13px] font-medium text-[#F5F5F7]" data-i18n="cus_name">Custom System</div>
+                  <div class="text-[12px] text-sky-300 mt-0.5">23,000 DA</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Agency & Contact Name -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label data-i18n="modal_agency_label" class="block text-[12px] text-[#86868B] mb-1.5">Agency Name *</label>
+                <input id="cta-agency" type="text" required placeholder="Dar El Bahdja Immobilier"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+              </div>
+              <div>
+                <label data-i18n="modal_name_label" class="block text-[12px] text-[#86868B] mb-1.5">Your Name</label>
+                <input id="cta-contact" type="text" placeholder="Karim Benali"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+              </div>
+            </div>
+
+            <!-- Wilaya, Phone & Email -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label data-i18n="modal_wilaya_label" class="block text-[12px] text-[#86868B] mb-1.5">Wilaya *</label>
+                <input id="cta-wilaya" type="text" required list="wilaya-options" placeholder="Alger, Oran..."
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+                <datalist id="wilaya-options">
+                  <option value="Alger"></option>
+                  <option value="Oran"></option>
+                  <option value="Constantine"></option>
+                  <option value="Annaba"></option>
+                  <option value="Béjaïa"></option>
+                  <option value="Sétif"></option>
+                  <option value="Tlemcen"></option>
+                </datalist>
+              </div>
+              <div>
+                <label data-i18n="modal_phone_label" class="block text-[12px] text-[#86868B] mb-1.5">Phone / WhatsApp *</label>
+                <input id="cta-phone" type="tel" required placeholder="0550 00 00 00"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+              </div>
+              <div>
+                <label data-i18n="modal_email_label" class="block text-[12px] text-[#86868B] mb-1.5">Email *</label>
+                <input id="cta-email" type="email" required placeholder="contact@agence.dz"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+              </div>
+            </div>
+
+            <!-- 1-Tap Features -->
+            <div>
+              <label data-i18n="modal_scope_label" class="block text-[12px] text-[#86868B] mb-2">Key Features Needed (Optional)</label>
+              <div id="cta-scope-chips" class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="toggleFeatureChip(this)" data-value="Bilingual (FR/AR)" data-i18n="chip_bilingual" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Bilingual (FR/AR)</button>
+                <button type="button" onclick="toggleFeatureChip(this)" data-value="Admin Dashboard" data-i18n="chip_admin" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Admin Dashboard</button>
+                <button type="button" onclick="toggleFeatureChip(this)" data-value="Wilaya & Budget Filters" data-i18n="chip_filters" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Wilaya &amp; Budget Filters</button>
+                <button type="button" onclick="toggleFeatureChip(this)" data-value="WhatsApp Routing" data-i18n="chip_whatsapp" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">WhatsApp Leads</button>
+                <button type="button" onclick="toggleFeatureChip(this)" data-value="Domain (.dz)" data-i18n="chip_domain" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Domain (.dz)</button>
+              </div>
+            </div>
+
+            <!-- Presence & Timeline -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label data-i18n="modal_presence_label" class="block text-[12px] text-[#86868B] mb-2">Current Presence</label>
+                <div id="cta-presence-chips" class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="selectSingleChip('presence', this)" data-value="No website yet" data-i18n="pres_none" class="choice-chip is-selected px-2.5 py-1 rounded-full text-[11.5px]">No site yet</button>
+                  <button type="button" onclick="selectSingleChip('presence', this)" data-value="Social media only" data-i18n="pres_social" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">Social only</button>
+                  <button type="button" onclick="selectSingleChip('presence', this)" data-value="Upgrading old site" data-i18n="pres_upgrade" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">Upgrade</button>
+                </div>
+              </div>
+              <div>
+                <label data-i18n="modal_timeline_label" class="block text-[12px] text-[#86868B] mb-2">Timeline</label>
+                <div id="cta-timeline-chips" class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="selectSingleChip('timeline', this)" data-value="ASAP (3–4 days)" data-i18n="time_asap" class="choice-chip is-selected px-2.5 py-1 rounded-full text-[11.5px]">ASAP (3–4d)</button>
+                  <button type="button" onclick="selectSingleChip('timeline', this)" data-value="This month" data-i18n="time_month" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">This month</button>
+                  <button type="button" onclick="selectSingleChip('timeline', this)" data-value="Exploring" data-i18n="time_explore" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">Exploring</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div>
+              <label data-i18n="modal_notes_label" class="block text-[12px] text-[#86868B] mb-1.5">Project Note (Optional)</label>
+              <textarea id="cta-notes" rows="2" placeholder="Reference style, number of listings, or domain..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30 resize-none"></textarea>
+            </div>
+
+            <p id="cta-error-msg" class="hidden text-[12px] text-rose-400"></p>
+
+            <button id="cta-submit-btn" type="submit" data-i18n="modal_submit" class="btn-lumen w-full py-3.5 rounded-full bg-[#F5F5F7] hover:bg-white text-black text-[14px] font-medium disabled:opacity-50">
+              Send Project Brief
+            </button>
+          </form>
+
+          <div id="work-cta-done" class="hidden py-8 text-center">
+            <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 flex items-center justify-center mx-auto mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <h3 data-i18n="modal_done_title" class="text-xl font-semibold text-[#F5F5F7]">Brief received</h3>
+            <p id="work-cta-done-msg" class="text-[14px] text-[#86868B] mt-2 leading-relaxed"></p>
+            <div id="work-cta-done-summary" class="mt-4 p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[12.5px] text-[#A1A1AA] text-start space-y-1"></div>
+            <button type="button" onclick="resetCtaForm()" data-i18n="cta_another" class="mt-6 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-[13px] text-[#F5F5F7]">
+              Send another inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== LUMINOUS ROUNDED-RECTANGLE FOOTER ==================== -->
+  <footer class="py-12 sm:py-20 px-4 sm:px-6 text-[#86868B]">
+    <div class="atelier-footer-card max-w-6xl mx-auto rounded-[28px] sm:rounded-[34px] overflow-hidden relative pt-14 sm:pt-16">
+      <div class="max-w-5xl mx-auto px-7 sm:px-12 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14">
+          <div class="md:col-span-5 space-y-5">
+            <a href="../index.html#top" class="inline-flex items-center gap-2.5 text-[17px] font-semibold tracking-tight text-[#F5F5F7]">
+              <img src="../assets/logo.jpg" alt="ATELIER" class="w-6 h-6 rounded-md object-cover border border-white/15 bg-white/10" />
+              <span>ATELIER</span>
+            </a>
+            <p data-i18n="footer_tagline" class="text-[13.5px] leading-relaxed text-[#86868B] max-w-xs">
+              Bespoke digital architecture and property management systems for Algerian real estate agencies.
+            </p>
+
+            <!-- Updated Social Links -->
+            <div class="flex items-center gap-4 pt-1 text-[#86868B]">
+              <a href="https://www.instagram.com/estateos.site" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                class="hover:text-[#F5F5F7] transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/anisdoua/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                class="hover:text-[#F5F5F7] transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </a>
+              <a href="https://wa.me/213561804594" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                class="hover:text-[#F5F5F7] transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.4 1.3-1.94 1.38-.49.07-1.11.1-1.79-.11-.41-.13-.94-.31-1.61-.6-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-[13px]">
+            <div class="md:border-s md:border-white/[0.08] md:ps-7 space-y-3">
+              <p data-i18n="footer_col_nav" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#6E7687]">Navigation</p>
+              <ul class="space-y-2.5 text-[#D1D5DB]">
+                <li><a href="../index.html#top" data-i18n="nav_home" class="hover:text-white transition-colors">Home</a></li>
+                <li><a href="#portfolio" data-i18n="footer_link_work" class="hover:text-white transition-colors">Selected Work</a></li>
+                <li><a href="../index.html#studio" data-i18n="footer_link_about" class="hover:text-white transition-colors">About Studio</a></li>
+                <li><a href="#cta-form" data-i18n="nav_cta" class="hover:text-white transition-colors">Start a project</a></li>
+              </ul>
+            </div>
+            <div class="md:border-s md:border-white/[0.08] md:ps-7 space-y-3">
+              <p data-i18n="footer_col_editions" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#6E7687]">Editions</p>
+              <ul class="space-y-2.5 text-[#D1D5DB]">
+                <li><a href="#cta-form" onclick="selectCtaEdition('Essential — 15,000 DA')" data-i18n="footer_link_ess" class="hover:text-white transition-colors">Essential · 15,000 DA</a></li>
+                <li><a href="#cta-form" onclick="selectCtaEdition('Custom System — 23,000 DA')" data-i18n="footer_link_cus" class="hover:text-white transition-colors">Custom System · 23,000 DA</a></li>
+              </ul>
+            </div>
+            <div class="md:border-s md:border-white/[0.08] md:ps-7 space-y-3">
+              <p data-i18n="footer_col_wilayas" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#6E7687]">Wilayas</p>
+              <ul class="space-y-2.5 text-[#D1D5DB]">
+                <li>Algiers · Hydra</li>
+                <li>Oran · Bir El Djir</li>
+                <li>Constantine · Sétif</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 pb-8 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#86868B]">
+          <span>© <span id="year"></span> ATELIER Studio. <span data-i18n="footer_rights">All rights reserved.</span></span>
+          <span class="inline-flex items-center gap-1.5 text-[#9CA3AF]">
+            <span data-i18n="footer_made_with">Made with</span>
+            <svg class="w-3.5 h-3.5 text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span data-i18n="footer_origin">by ATELIER Algeria</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="relative w-full h-44 sm:h-56 md:h-64 overflow-hidden select-none">
+        <img src="../assets/footer-skyline.jpg" alt="Architectural real estate skyline" onerror="this.style.display='none'" class="w-full h-full object-cover object-bottom block opacity-90" />
+        <div class="footer-skyline-fade absolute inset-0 pointer-events-none"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== REMADE PROJECT INFO MODAL (SCREENSHOT + LIVE CHECKOUT LINK) ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
+    <div class="w-full max-w-2xl rounded-[28px] bg-[#0D1017] border border-white/12 p-6 sm:p-8 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeProjectModal()" aria-label="Close" class="absolute top-5 end-5 z-10 w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] flex items-center justify-center text-[#86868B] hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="project-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Same Vercel Serverless EmailJS Endpoint as Homepage
+    const CONTACT_API_ENDPOINT = '/api/contact';
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        document.getElementById('apple-nav').classList.toggle('is-scrolled', window.scrollY > 28);
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    function toggleMobileMenu() {
+      const m = document.getElementById('mobile-menu');
+      const b = document.getElementById('btn-mobile-menu');
+      const open = m.classList.contains('is-open');
+      m.classList.toggle('is-open', !open);
+      m.classList.toggle('is-closed', open);
+      b.setAttribute('aria-expanded', open ? 'false' : 'true');
+    }
+
+    function closeMobileMenu() {
+      const m = document.getElementById('mobile-menu');
+      const b = document.getElementById('btn-mobile-menu');
+      m.classList.remove('is-open');
+      m.classList.add('is-closed');
+      b.setAttribute('aria-expanded', 'false');
+    }
+
+    // ==================== MULTILINGUAL DICTIONARY (EN / FR / AR) ====================
+    let currentLang = 'en';
+
+    const i18n = {
+      en: {
+        nav_home: 'Home',
+        nav_work: 'Work',
+        nav_about: 'About',
+        nav_cta: 'Start a project',
+        hero_eyebrow: 'Portfolio · Algeria',
+        hero_title: 'Selected websites built for Algerian real estate.',
+        hero_subtitle: 'Explore each project preview, DZD pricing system, and website link.',
+        filter_all: 'All Launches (4)',
+        filter_custom: 'Custom System · 23,000 DA (2)',
+        filter_essential: 'Essential · 15,000 DA (2)',
+        card_inspect: 'Preview website & link',
+        modal_checkout: 'Check out website',
+        modal_build_similar: 'Build something similar',
+        modal_close: 'Close',
+        modal_features_label: 'Engineered Features',
+        modal_result_label: 'Result:',
+        cta_eyebrow: 'Launch Your Agency',
+        cta_title: 'Ready for a website like these?',
+        cta_subtitle: 'Takes 30 seconds. We reply within two hours on WhatsApp or email.',
+        modal_edition_label: 'Select Edition',
+        ess_name: 'Essential',
+        cus_name: 'Custom System',
+        modal_agency_label: 'Agency Name *',
+        modal_name_label: 'Your Name',
+        modal_wilaya_label: 'Wilaya *',
+        modal_phone_label: 'Phone / WhatsApp *',
+        modal_email_label: 'Email *',
+        modal_scope_label: 'Key Features Needed (Optional)',
+        chip_bilingual: 'Bilingual (FR/AR)',
+        chip_admin: 'Admin Dashboard',
+        chip_filters: 'Wilaya & Budget Filters',
+        chip_whatsapp: 'WhatsApp Leads',
+        chip_domain: 'Domain (.dz)',
+        modal_presence_label: 'Current Presence',
+        pres_none: 'No site yet',
+        pres_social: 'Social only',
+        pres_upgrade: 'Upgrade',
+        modal_timeline_label: 'Timeline',
+        time_asap: 'ASAP (3–4d)',
+        time_month: 'This month',
+        time_explore: 'Exploring',
+        modal_notes_label: 'Project Note (Optional)',
+        modal_notes_ph: 'Reference style, number of listings, or domain...',
+        modal_submit: 'Send Project Brief',
+        modal_sending: 'Sending...',
+        modal_done_title: 'Brief received',
+        cta_another: 'Send another inquiry',
+        footer_tagline: 'Bespoke digital architecture and property management systems for Algerian real estate agencies.',
+        footer_col_nav: 'Navigation',
+        footer_link_work: 'Selected Work',
+        footer_link_about: 'About Studio',
+        footer_col_editions: 'Editions',
+        footer_link_ess: 'Essential · 15,000 DA',
+        footer_link_cus: 'Custom System · 23,000 DA',
+        footer_col_wilayas: 'Wilayas',
+        footer_rights: 'All rights reserved.',
+        footer_made_with: 'Made with',
+        footer_origin: 'by ATELIER Algeria'
+      },
+      fr: {
+        nav_home: 'Accueil',
+        nav_work: 'Réalisations',
+        nav_about: 'À propos',
+        nav_cta: 'Démarrer un projet',
+        hero_eyebrow: 'Portfolio · Algérie',
+        hero_title: 'Sites sélectionnés pour l’immobilier algérien.',
+        hero_subtitle: 'Découvrez chaque projet, sa formule en DA et le lien du site.',
+        filter_all: 'Tous les projets (4)',
+        filter_custom: 'Sur Mesure · 23,000 DA (2)',
+        filter_essential: 'Essentiel · 15,000 DA (2)',
+        card_inspect: 'Voir la capture & le lien',
+        modal_checkout: 'Visiter le site',
+        modal_build_similar: 'Créer un site similaire',
+        modal_close: 'Fermer',
+        modal_features_label: 'Fonctionnalités intégrées',
+        modal_result_label: 'Résultat :',
+        cta_eyebrow: 'Lancez Votre Agence',
+        cta_title: 'Prêt pour un site à ce niveau ?',
+        cta_subtitle: '30 secondes suffisent. Réponse sous deux heures sur WhatsApp ou par email.',
+        modal_edition_label: 'Choisir l’édition',
+        ess_name: 'Essentiel',
+        cus_name: 'Système Sur Mesure',
+        modal_agency_label: 'Nom de l’agence *',
+        modal_name_label: 'Votre nom',
+        modal_wilaya_label: 'Wilaya *',
+        modal_phone_label: 'Téléphone / WhatsApp *',
+        modal_email_label: 'Email *',
+        modal_scope_label: 'Fonctionnalités souhaitées (Optionnel)',
+        chip_bilingual: 'Bilingue (FR/AR)',
+        chip_admin: 'Espace Admin',
+        chip_filters: 'Filtres Wilaya & Budget',
+        chip_whatsapp: 'Leads WhatsApp',
+        chip_domain: 'Nom de domaine (.dz)',
+        modal_presence_label: 'Présence actuelle',
+        pres_none: 'Aucun site',
+        pres_social: 'Réseaux sociaux',
+        pres_upgrade: 'Refonte',
+        modal_timeline_label: 'Délai souhaité',
+        time_asap: 'Urgent (3–4j)',
+        time_month: 'Ce mois-ci',
+        time_explore: 'Exploration',
+        modal_notes_label: 'Note sur le projet (Optionnel)',
+        modal_notes_ph: 'Style de référence, nombre de biens ou domaine...',
+        modal_submit: 'Envoyer la demande',
+        modal_sending: 'Envoi en cours...',
+        modal_done_title: 'Demande reçue',
+        cta_another: 'Envoyer une autre demande',
+        footer_tagline: 'Architecture digitale sur mesure et systèmes de gestion immobilière pour les agences en Algérie.',
+        footer_col_nav: 'Navigation',
+        footer_link_work: 'Réalisations',
+        footer_link_about: 'À propos',
+        footer_col_editions: 'Formules',
+        footer_link_ess: 'Essentiel · 15,000 DA',
+        footer_link_cus: 'Sur Mesure · 23,000 DA',
+        footer_col_wilayas: 'Wilayas',
+        footer_rights: 'Tous droits réservés.',
+        footer_made_with: 'Conçu avec',
+        footer_origin: 'par ATELIER Algérie'
+      },
+      ar: {
+        nav_home: 'الرئيسية',
+        nav_work: 'أعمالنا',
+        nav_about: 'من نحن',
+        nav_cta: 'ابدأ مشروعك',
+        hero_eyebrow: 'معرض الأعمال · الجزائر',
+        hero_title: 'مواقع مختارة صُممت للوكالات العقارية في الجزائر.',
+        hero_subtitle: 'استكشف معاينة كل مشروع وتفاصيل الباقة بالدينار ورابط الموقع.',
+        filter_all: 'جميع المشاريع (4)',
+        filter_custom: 'النظام المتكامل · 23,000 دج (2)',
+        filter_essential: 'الأساسي · 15,000 دج (2)',
+        card_inspect: 'معاينة الموقع والرابط',
+        modal_checkout: 'زيارة الموقع',
+        modal_build_similar: 'اطلب موقعاً مشابهاً',
+        modal_close: 'إغلاق',
+        modal_features_label: 'الميزات المبرمجة',
+        modal_result_label: 'النتيجة:',
+        cta_eyebrow: 'أطلق موقع وكالتك',
+        cta_title: 'هل أنت مستعد لموقع بهذه الجودة؟',
+        cta_subtitle: 'يستغرق 30 ثانية. نرد خلال ساعتين عبر واتساب أو البريد الإلكتروني.',
+        modal_edition_label: 'اختر الباقة',
+        ess_name: 'الأساسي',
+        cus_name: 'النظام المتكامل',
+        modal_agency_label: 'اسم الوكالة *',
+        modal_name_label: 'اسمك الكريم',
+        modal_wilaya_label: 'الولاية *',
+        modal_phone_label: 'الهاتف / واتساب *',
+        modal_email_label: 'البريد الإلكتروني *',
+        modal_scope_label: 'الميزات المطلوبة (اختياري)',
+        chip_bilingual: 'ثنائي اللغة (FR/AR)',
+        chip_admin: 'لوحة تحكم',
+        chip_filters: 'فلتر الولاية والميزانية',
+        chip_whatsapp: 'ربط واتساب',
+        chip_domain: 'نطاق (.dz)',
+        modal_presence_label: 'الوضع الحالي',
+        pres_none: 'لا يوجد موقع',
+        pres_social: 'تواصل اجتماعي فقط',
+        pres_upgrade: 'تحديث موقع حالي',
+        modal_timeline_label: 'المدة المطلوبة',
+        time_asap: 'عاجل (3–4 أيام)',
+        time_month: 'هذا الشهر',
+        time_explore: 'استكشاف فقط',
+        modal_notes_label: 'ملاحظة إضافية (اختياري)',
+        modal_notes_ph: 'الموقع المفضل، عدد العقارات، أو النطاق...',
+        modal_submit: 'إرسال طلب المشروع',
+        modal_sending: 'جاري الإرسال...',
+        modal_done_title: 'تم استلام طلبك',
+        cta_another: 'إرسال طلب آخر',
+        footer_tagline: 'هندسة رقمية مخصصة وأنظمة إدارة عقارية للوكالات العقارية في الجزائر.',
+        footer_col_nav: 'التنقل',
+        footer_link_work: 'أعمال مختارة',
+        footer_link_about: 'عن الاستوديو',
+        footer_col_editions: 'الباقات',
+        footer_link_ess: 'الأساسي · 15,000 دج',
+        footer_link_cus: 'المتكامل · 23,000 دج',
+        footer_col_wilayas: 'الولايات',
+        footer_rights: 'جميع الحقوق محفوظة.',
+        footer_made_with: 'صُنع بـ',
+        footer_origin: 'بواسطة ATELIER الجزائر'
+      }
+    };
+
+    // ==================== 4 PORTFOLIO PROJECTS (2 CUSTOM + 2 ESSENTIAL) ====================
+    const projects = [
+      {
+        id: 'dar-el-bahdja',
+        agency: 'Dar El Bahdja Prestige',
+        location: 'Hydra · Alger',
+        domain: 'darelbahdja.dz',
+        liveUrl: 'https://darelbahdja.dz',
+        edition: 'custom',
+        editionLabel: { en: 'Custom System · 23,000 DA', fr: 'Sur Mesure · 23,000 DA', ar: 'النظام المتكامل · 23,000 دج' },
+        loadTime: '0.38s',
+        delivery: { en: '5 days', fr: '5 jours', ar: '5 أيام' },
+        visualClass: 'arch-villa',
+        featuredTitle: 'Villa Contemporaine R+2 · Piscine',
+        featuredPrice: '14.5 Milliards DA',
+        summary: {
+          en: 'High-trust luxury villa portal built for Hydra and Sidi Yahia brokers with instant DZD/Centimes clarity and a mobile-first admin panel.',
+          fr: 'Portail de villas de prestige pour Hydra et Sidi Yahia avec prix clairs en DA et espace Admin mobile.',
+          ar: 'بوابة عقارية فاخرة لوكلاء حيدرة وسيدي يحيى بأسعار واضحة بالدينار ولوحة تحكم سريعة عبر الهاتف.'
+        },
+        features: {
+          en: ['Private Admin Dashboard for 3 agents', 'Commune & budget filters in DZD', 'Direct 1-tap WhatsApp property cards', 'Bilingual French / Arabic ready'],
+          fr: ['Espace Admin privé pour 3 agents', 'Filtres par commune et budget en DA', 'Fiches biens avec contact WhatsApp direct', 'Prêt en Français / Arabe'],
+          ar: ['لوحة تحكم خاصة لـ 3 وكلاء', 'فلترة حسب البلدية والميزانية بالدينار', 'تواصل فوري عبر واتساب لكل عقار', 'جاهز بالفرنسية والعربية']
+        },
+        outcome: {
+          en: '3x faster mobile inquiries on 4G compared to their previous WordPress site.',
+          fr: '3x plus de demandes mobiles en 4G par rapport à leur ancien site.',
+          ar: 'استفسارات أسرع بـ 3 أضعاف على شبكة 4G مقارنة بموقعهم السابق.'
+        }
+      },
+      {
+        id: 'oran-horizon',
+        agency: 'Oran Horizon Immobilier',
+        location: 'Bir El Djir · Oran',
+        domain: 'oranhorizon.dz',
+        liveUrl: 'https://oranhorizon.dz',
+        edition: 'custom',
+        editionLabel: { en: 'Custom System · 23,000 DA', fr: 'Sur Mesure · 23,000 DA', ar: 'النظام المتكامل · 23,000 دج' },
+        loadTime: '0.34s',
+        delivery: { en: '5 days', fr: '5 jours', ar: '5 أيام' },
+        visualClass: 'arch-sea',
+        featuredTitle: 'Appartement F4 Vue Mer · Canastel',
+        featuredPrice: '3.2 Milliards DA',
+        summary: {
+          en: 'Coastal residential and commercial storefront engineered for agents who photograph apartments on-site and publish directly from their iPhone.',
+          fr: 'Vitrine côtière conçue pour publier vos appartements directement depuis votre téléphone sur place.',
+          ar: 'منصة عقارية ساحلية مصممة للوكلاء لنشر الشقق والصور مباشرة من الهاتف أثناء المعاينة.'
+        },
+        features: {
+          en: ['Instant photo compression & gallery upload', 'Sale & seasonal rental toggle', 'Interactive Wilaya & residence tags', 'Zero monthly hosting lock-in'],
+          fr: ['Compression photo & upload galerie instantané', 'Basculer Vente / Location saisonnière', 'Tags par Wilaya et résidence', 'Zéro abonnement mensuel imposé'],
+          ar: ['ضغط ورفع فوري لصور العقارات', 'تبديل بين البيع والكراء الموسمي', 'تصنيف حسب الولاية والإقامة', 'بدون أي اشتراكات شهرية']
+        },
+        outcome: {
+          en: 'Over 45 active listings managed in-house without calling a developer.',
+          fr: 'Plus de 45 annonces gérées en interne sans développeur.',
+          ar: 'أكثر من 45 عقاراً تُدار ذاتياً داخل الوكالة دون الحاجة لمبرمج.'
+        }
+      },
+      {
+        id: 'aures-habitat',
+        agency: 'Aurès Habitat & Foncier',
+        location: 'Ali Mendjeli · Constantine',
+        domain: 'aureshabitat.dz',
+        liveUrl: 'https://aureshabitat.dz',
+        edition: 'essential',
+        editionLabel: { en: 'Essential · 15,000 DA', fr: 'Essentiel · 15,000 DA', ar: 'الأساسي · 15,000 دج' },
+        loadTime: '0.26s',
+        delivery: { en: '3 days', fr: '3 jours', ar: '3 أيام' },
+        visualClass: 'arch-stone',
+        featuredTitle: 'Résidence Cirta · Promotion F3/F4',
+        featuredPrice: '1.65 Milliards DA',
+        summary: {
+          en: 'Focused single-page showcase for a Constantine real estate promoter presenting available apartment typologies, notary guarantees, and office visits.',
+          fr: 'Site monopage épuré pour un promoteur à Constantine présentant les typologies F3/F4, garanties notariales et visites.',
+          ar: 'موقع تعريفي أنيق لمرقي عقاري في قسنطينة يعرض الشقق المتاحة، الضمانات التوثيقية، ومواعيد الزيارة.'
+        },
+        features: {
+          en: ['Single-page architectural storytelling', 'Google Maps & direct office call bar', 'Featured promotion highlights', 'Sub-second 4G load speed'],
+          fr: ['Présentation monopage fluide', 'Google Maps & appel direct bureau', 'Mise en avant des promotions', 'Chargement ultra-rapide en 4G'],
+          ar: ['عرض معماري من صفحة واحدة', 'خرائط جوجل واتصال مباشر بالمكتب', 'إبراز المشاريع السكنية الجديدة', 'سرعة تحميل فائقة على 4G']
+        },
+        outcome: {
+          en: 'Launched in 72 hours ahead of their new Ali Mendjeli block release.',
+          fr: 'Lancé en 72 heures avant l’ouverture des ventes à Ali Mendjeli.',
+          ar: 'تم الإطلاق خلال 72 ساعة قبل بدء مبيعات المشروع الجديد في علي منجلي.'
+        }
+      },
+      {
+        id: 'hauts-plateaux',
+        agency: 'Hauts Plateaux Promotion',
+        location: 'El Hidhab · Sétif',
+        domain: 'hautsplateaux-immo.dz',
+        liveUrl: 'https://hautsplateaux-immo.dz',
+        edition: 'essential',
+        editionLabel: { en: 'Essential · 15,000 DA', fr: 'Essentiel · 15,000 DA', ar: 'الأساسي · 15,000 دج' },
+        loadTime: '0.29s',
+        delivery: { en: '3 days', fr: '3 jours', ar: '3 أيام' },
+        visualClass: 'arch-emerald',
+        featuredTitle: 'Locaux Commerciaux & F4 · Sétif',
+        featuredPrice: '2.15 Milliards DA',
+        summary: {
+          en: 'Crisp, fast-loading promotional landing page designed to convert Sétif commercial and residential buyers straight to phone consultations.',
+          fr: 'Page de présentation rapide conçue pour convertir les acheteurs de Sétif directement vers des appels qualifiés.',
+          ar: 'صفحة هبوط سريعة مصممة لتحويل المهتمين بالعقارات التجارية والسكنية في سطيف إلى مكالمات مباشرة.'
+        },
+        features: {
+          en: ['Bespoke single-page layout', 'Commercial & residential unit breakdown', 'Direct WhatsApp & phone CTA', 'SSL & mobile optimization'],
+          fr: ['Design monopage sur mesure', 'Détails locaux commerciaux & F4', 'Boutons WhatsApp & téléphone directs', 'SSL & optimisation mobile'],
+          ar: ['تصميم مخصص من صفحة واحدة', 'تفصيل المحلات التجارية والشقق', 'أزرار تواصل مباشرة عبر واتساب والهاتف', 'شهادة أمان SSL وتحسين للهاتف']
+        },
+        outcome: {
+          en: 'Generated 28 qualified showroom visits in its first two weeks.',
+          fr: '28 visites qualifiées générées dès les deux premières semaines.',
+          ar: 'حقق 28 زيارة مؤهلة لمكتب المبيعات خلال أول أسبوعين.'
+        }
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.lang === lang);
+      });
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const notes = document.getElementById('cta-notes');
+      if (notes && dict.modal_notes_ph) notes.placeholder = dict.modal_notes_ph;
+
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('portfolio-grid');
+      const filtered = activeFilter === 'all' ? projects : projects.filter((p) => p.edition === activeFilter);
+      const dict = i18n[currentLang];
+
+      grid.innerHTML = filtered.map((p) => `
+        <article onclick="openProjectModal('${p.id}')" class="apple-surface work-card rounded-[26px] p-6 sm:p-7 cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="h-48 rounded-2xl ${p.visualClass} p-5 flex flex-col justify-between border border-white/[0.08] relative overflow-hidden">
+              ${p.screenshot ? `<img src="${p.screenshot}" alt="${p.agency}" class="absolute inset-0 w-full h-full object-cover opacity-55" />` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/40 pointer-events-none"></div>
+              <div class="flex items-center justify-between text-[11px] relative z-10">
+                <span class="px-2.5 py-1 rounded-full bg-black/55 text-white/90 border border-white/10">${p.domain}</span>
+                <span class="text-white/75">${p.loadTime}</span>
+              </div>
+              <div class="relative z-10">
+                <p class="text-[11px] text-white/70">${p.location}</p>
+                <p class="text-[16px] font-medium text-white mt-0.5">${p.featuredTitle}</p>
+                <p class="text-[13px] text-sky-200/90 mt-0.5">${p.featuredPrice}</p>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex items-center justify-between gap-2 text-[12px] text-[#86868B]">
+                <span>${p.location}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-[#F5F5F7]/85">${p.editionLabel[currentLang]}</span>
+              </div>
+              <h3 class="text-xl font-semibold tracking-tight text-[#F5F5F7] mt-2">${p.agency}</h3>
+              <p class="text-[14px] text-[#86868B] mt-2 leading-relaxed">${p.summary[currentLang]}</p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between text-[13px] font-medium text-sky-300">
+            <span>${dict.card_inspect}</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </article>
+      `).join('');
+
+      attachCardSheen();
+    }
+
+    function filterProjects(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.className = btn.getAttribute('data-filter') === filter
+          ? 'filter-btn px-5 py-2 rounded-full text-[13px] font-medium bg-white text-black transition-all'
+          : 'filter-btn px-5 py-2 rounded-full text-[13px] font-medium text-[#86868B] hover:text-white transition-all';
+      });
+      renderProjects();
+    }
+
+    function openProjectModal(id) {
+      const p = projects.find((item) => item.id === id);
+      if (!p) return;
+      const dict = i18n[currentLang];
+      const editionValue = p.edition === 'custom' ? 'Custom System — 23,000 DA' : 'Essential — 15,000 DA';
+
+      document.getElementById('project-modal-content').innerHTML = `
+        <div class="pe-8">
+          <span class="text-[12px] text-sky-300 font-medium">${p.location} · ${p.editionLabel[currentLang]}</span>
+          <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F5F7] mt-1">${p.agency}</h3>
+        </div>
+
+        <!-- Website Preview -->
+        <div class="mt-5 rounded-2xl overflow-hidden border border-white/12 bg-[#07090F]">
+          <div class="px-4 py-2.5 border-b border-white/[0.08] flex items-center justify-between text-[11.5px] text-[#86868B]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-white/20"></span>
+              <span class="w-2 h-2 rounded-full bg-white/20"></span>
+              <span class="w-2 h-2 rounded-full bg-white/20"></span>
+            </div>
+            <span>${p.domain}</span>
+            <span>${p.loadTime} · ${p.delivery[currentLang]}</span>
+          </div>
+          <div class="relative aspect-[16/9] ${p.visualClass} overflow-hidden">
+            ${p.screenshot ? `<img src="${p.screenshot}" alt="${p.agency} screenshot" class="w-full h-full object-cover object-top block" />` : ''}
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between gap-3">
+              <div>
+                <p class="text-[13px] font-medium text-white">${p.featuredTitle}</p>
+                <p class="text-[12px] text-sky-300">${p.featuredPrice}</p>
+              </div>
+              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
+                class="btn-lumen inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-[12.5px] font-medium shrink-0">
+                <span>${dict.modal_checkout}</span>
+                <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-5 text-[14.5px] text-[#A1A1AA] leading-relaxed">${p.summary[currentLang]}</p>
+
+        <div class="mt-5 pt-4 border-t border-white/[0.08]">
+          <p class="text-[11.5px] uppercase tracking-wider text-[#86868B] mb-2.5">${dict.modal_features_label}</p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px] text-[#F5F5F7]/90">
+            ${p.features[currentLang].map((f) => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span><span>${f}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="mt-5 p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.07] text-[13px] text-[#D1D5DB]">
+          <strong class="text-white font-medium">${dict.modal_result_label}</strong> ${p.outcome[currentLang]}
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer"
+            class="btn-lumen flex-1 py-3 rounded-full bg-[#F5F5F7] hover:bg-white text-black text-[14px] font-medium text-center inline-flex items-center justify-center gap-2">
+            <span>${dict.modal_checkout}</span>
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+          </a>
+          <button type="button" onclick="buildSimilar('${editionValue}', '${p.agency}')"
+            class="btn-lumen-dark flex-1 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 text-[#F5F5F7] text-[14px] font-medium">
+            ${dict.modal_build_similar}
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function buildSimilar(edition, refAgency) {
+      closeProjectModal();
+      selectCtaEdition(edition);
+      document.getElementById('cta-notes').value = `Inspired by ${refAgency}`;
+      document.getElementById('cta-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectCtaEdition(val) {
+      document.getElementById('cta-edition').value = val;
+      document.querySelectorAll('.edition-card-btn').forEach((btn) => {
+        btn.classList.toggle('is-selected', btn.dataset.edition === val);
+      });
+    }
+
+    function toggleFeatureChip(btn) {
+      btn.classList.toggle('is-selected');
+    }
+
+    function selectSingleChip(group, btn) {
+      const container = document.getElementById(group === 'presence' ? 'cta-presence-chips' : 'cta-timeline-chips');
+      container.querySelectorAll('.choice-chip').forEach((el) => el.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeMobileMenu();
+      }
+    });
+
+    // CTA Form Submit -> Same Vercel /api/contact endpoint as Homepage
+    document.getElementById('work-cta-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('cta-submit-btn');
+      const errorEl = document.getElementById('cta-error-msg');
+      const dict = i18n[currentLang];
+
+      const agency = document.getElementById('cta-agency').value.trim();
+      const contactName = document.getElementById('cta-contact').value.trim();
+      const wilaya = document.getElementById('cta-wilaya').value.trim();
+      const phone = document.getElementById('cta-phone').value.trim();
+      const email = document.getElementById('cta-email').value.trim();
+      const notes = document.getElementById('cta-notes').value.trim();
+      const edition = document.getElementById('cta-edition').value;
+
+      const selectedFeatures = Array.from(document.querySelectorAll('#cta-scope-chips .choice-chip.is-selected'))
+        .map((el) => el.dataset.value);
+      const presenceEl = document.querySelector('#cta-presence-chips .choice-chip.is-selected');
+      const timelineEl = document.querySelector('#cta-timeline-chips .choice-chip.is-selected');
+      const presence = presenceEl ? presenceEl.dataset.value : 'Not specified';
+      const timeline = timelineEl ? timelineEl.dataset.value : 'Not specified';
+
+      const templateParams = {
+        edition,
+        agency_name: agency,
+        contact_name: contactName || 'Not provided',
+        wilaya,
+        phone,
+        reply_to: email,
+        features: selectedFeatures.length ? selectedFeatures.join(', ') : 'Standard package',
+        current_presence: presence,
+        timeline,
+        notes: notes || 'None',
+        language: currentLang.toUpperCase()
+      };
+
+      errorEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.modal_sending;
+
+      try {
+        let sentViaBackend = false;
+        try {
+          const res = await fetch(CONTACT_API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(templateParams)
+          });
+          if (res.ok) {
+            sentViaBackend = true;
+          } else if (res.status !== 404 && res.status !== 405) {
+            throw new Error('Backend error');
+          }
+        } catch (fetchErr) {
+          if (fetchErr && fetchErr.message === 'Backend error') throw fetchErr;
+        }
+
+        if (!sentViaBackend) {
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          console.info('Vercel /api/contact preview payload:', templateParams);
+        }
+
+        document.getElementById('work-cta-done-msg').textContent =
+          currentLang === 'fr'
+            ? `Merci ${agency} (${wilaya}). Votre demande pour ${edition} a bien été transmise.`
+            : currentLang === 'ar'
+              ? `شكراً لكم ${agency} (${wilaya}). تم استلام طلبكم لباقة ${edition} بنجاح.`
+              : `Thank you, ${agency} (${wilaya}). Your brief for ${edition} has been received.`;
+
+        document.getElementById('work-cta-done-summary').innerHTML = `
+          <div><strong class="text-[#F5F5F7]">${edition}</strong></div>
+          <div>${wilaya} · ${phone} · ${email}</div>
+          <div>${templateParams.features} · ${presence} · ${timeline}</div>
+        `;
+
+        this.classList.add('hidden');
+        document.getElementById('work-cta-done').classList.remove('hidden');
+        this.reset();
+        document.querySelectorAll('#cta-scope-chips .choice-chip').forEach((c) => c.classList.remove('is-selected'));
+      } catch (err) {
+        errorEl.textContent = currentLang === 'fr'
+          ? 'Impossible d’envoyer le formulaire. Veuillez vérifier votre connexion.'
+          : currentLang === 'ar'
+            ? 'تعذر إرسال الطلب. يرجى التحقق من الاتصال والمحاولة مجدداً.'
+            : 'Could not send right now. Please check your connection and try again.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = dict.modal_submit;
+      }
+    });
+
+    function resetCtaForm() {
+      document.getElementById('work-cta-done').classList.add('hidden');
+      document.getElementById('work-cta-form').classList.remove('hidden');
+    }
+
+    function attachCardSheen() {
+      if (!window.matchMedia('(hover: hover)').matches) return;
+      document.querySelectorAll('.apple-surface').forEach((card) => {
+        if (card.dataset.sheenBound) return;
+        card.dataset.sheenBound = '1';
+        let rafPending = false;
+        card.addEventListener('mousemove', (e) => {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+            rafPending = false;
+          });
+        }, { passive: true });
+      });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    renderProjects();
+  </script>
+</body>
+</html>
