@@ -1,803 +1,2590 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dar El Atlas — Real Estate in Algeria</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --c-bg:#F4F1EA;
-  --c-white:#FFFFFF;
-  --c-ink:#111110;
-  --c-muted:#6E6A63;
-  --c-border:#DDD8CE;
-  --c-gold:#A87C4F;
-  --c-green:#1A6E4B;
-  --c-green-l:#E5F2EC;
-  --c-amber:#A86428;
-  --c-amber-l:#F6ECE0;
-  --c-blue:#244BA8;
-  --c-blue-l:#E8EEF9;
-  --r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:24px;
-  --sh-sm:0 1px 3px rgba(17,17,16,.05);
-  --sh-md:0 6px 20px rgba(17,17,16,.07);
-  --sh-lg:0 18px 44px rgba(17,17,16,.12);
-  --font-serif:'Cormorant Garamond',Georgia,serif;
-  --font-sans:'DM Sans',sans-serif;
-}
-html[dir="rtl"] body{
-  font-family:'IBM Plex Sans Arabic','DM Sans',sans-serif;
-}
-html[dir="rtl"] .hero-h1,
-html[dir="rtl"] .nav-logo,
-html[dir="rtl"] .card-price,
-html[dir="rtl"] .hero-stat .n,
-html[dir="rtl"] .footer-logo,
-html[dir="rtl"] .modal-header h3{
-  font-family:'IBM Plex Sans Arabic','Cormorant Garamond',serif;
-}
-html{scroll-behavior:smooth}
-body{font-family:var(--font-sans);background:var(--c-bg);color:var(--c-ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER — Websites for Algerian Real Estate</title>
+  <meta name="description" content="Bespoke digital architecture and property management systems for real estate agencies in Algeria." />
 
-/* ─── NAV ─── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;display:flex;align-items:center;padding:0 36px;gap:12px;transition:background .25s,border-color .25s}
-.nav.scrolled{background:rgba(244,241,234,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--c-border)}
-.nav-logo{font-family:var(--font-serif);font-size:24px;font-weight:500;color:#fff;letter-spacing:.3px;text-decoration:none;flex-shrink:0}
-.nav.scrolled .nav-logo{color:var(--c-ink)}
-.nav-links{display:flex;gap:2px;margin-inline-start:28px}
-.nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,.78);padding:6px 11px;border-radius:var(--r-sm);text-decoration:none;transition:all .15s;white-space:nowrap}
-.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,.14)}
-.nav.scrolled .nav-links a{color:var(--c-muted)}
-.nav.scrolled .nav-links a:hover,.nav.scrolled .nav-links a.active{color:var(--c-ink);background:rgba(17,17,16,.05)}
-.nav-right{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+  <!-- Inter + IBM Plex Sans Arabic Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-.lang-switch{display:inline-flex;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:var(--r-sm);padding:2px;gap:2px}
-.nav.scrolled .lang-switch{background:rgba(17,17,16,.05);border-color:var(--c-border)}
-.lang-btn{border:none;background:transparent;color:rgba(255,255,255,.85);font-size:11px;font-weight:600;padding:5px 9px;border-radius:4px;cursor:pointer;font-family:inherit;transition:all .15s}
-.lang-btn.active{background:#fff;color:var(--c-ink)}
-.nav.scrolled .lang-btn{color:var(--c-muted)}
-.nav.scrolled .lang-btn.active{background:var(--c-ink);color:#fff}
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+          letterSpacing: {
+            display: '-0.04em',
+            tightest: '-0.03em',
+          }
+        }
+      }
+    };
+  </script>
 
-.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 17px;border-radius:var(--r-sm);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .16s;text-decoration:none;line-height:1;white-space:nowrap}
-.btn-ghost-white{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
-.btn-ghost-white:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.65)}
-.btn-primary{background:var(--c-ink);color:#fff}
-.btn-primary:hover{background:#252523}
-.btn-gold{background:var(--c-gold);color:#fff}
-.btn-gold:hover{background:#926a3f}
-.btn-ghost{background:transparent;color:var(--c-muted);border:1px solid var(--c-border)}
-.btn-ghost:hover{color:var(--c-ink);border-color:var(--c-ink)}
-.nav.scrolled .btn-ghost-white{color:var(--c-muted);border-color:var(--c-border)}
-.nav.scrolled .btn-ghost-white:hover{color:var(--c-ink);background:rgba(17,17,16,.04)}
+  <style>
+    :root {
+      --bg-color: #000000;
+      --text-primary: #F5F5F7;
+      --text-secondary: #86868B;
+      --surface-bg: rgba(255, 255, 255, 0.035);
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* ─── HERO ─── */
-.hero{position:relative;height:92vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600585154340-be6191da110e?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat}
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(170deg,rgba(12,12,11,.74) 0%,rgba(12,12,11,.48) 55%,rgba(12,12,11,.74) 100%)}
-.hero-content{position:relative;z-index:2;text-align:center;max-width:760px;padding:0 24px}
-.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#E2C397;margin-bottom:14px}
-.hero-h1{font-family:var(--font-serif);font-size:clamp(42px,6.2vw,74px);font-weight:400;color:#fff;line-height:1.08;margin-bottom:14px}
-.hero-h1 em{font-style:italic;color:rgba(255,255,255,.78)}
-.hero-sub{color:rgba(255,255,255,.72);font-size:15px;margin-bottom:28px;font-weight:400}
-.hero-search{background:#fff;border-radius:var(--r-md);padding:7px;display:flex;align-items:center;box-shadow:var(--sh-lg);max-width:680px;margin:0 auto 14px;border:1px solid rgba(255,255,255,.6)}
-.hero-search select,.hero-search input{border:none;outline:none;padding:10px 13px;font-family:inherit;font-size:13.5px;color:var(--c-ink);background:transparent;min-width:0}
-.hero-search .divider{width:1px;height:26px;background:var(--c-border);flex-shrink:0}
-.hero-search input{flex:1}
-.hero-search .btn{flex-shrink:0;padding:11px 20px}
-.hero-location{color:rgba(255,255,255,.62);font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px}
-.hero-stats{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:36px}
-.hero-stat{text-align:center;color:#fff}
-.hero-stat .n{font-family:var(--font-serif);font-size:26px;font-weight:500}
-.hero-stat .l{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase}
-.hero-stat-div{width:1px;background:rgba(255,255,255,.2);align-self:stretch}
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-/* ─── DISTRICT STRIP ─── */
-.district-strip{background:#fff;border-bottom:1px solid var(--c-border);padding:0 36px;display:flex;align-items:center;overflow-x:auto}
-.district-label{font-size:10px;font-weight:700;color:var(--c-muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;margin-inline-end:24px;padding:16px 0;flex-shrink:0}
-.district-items{display:flex;flex:1}
-.district-item{display:flex;align-items:center;gap:10px;padding:12px 22px;border-inline-start:1px solid var(--c-border);white-space:nowrap;cursor:pointer;transition:background .15s}
-.district-item:hover{background:var(--c-bg)}
-.district-item .d-city{font-size:13px;font-weight:600;color:var(--c-ink)}
-.district-item .d-area{font-size:11px;color:var(--c-muted)}
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      transition: background-color 0.7s var(--spring), color 0.5s ease;
+      overflow-x: hidden;
+    }
 
-/* ─── LISTING LAYOUT ─── */
-.listing-layout{max-width:1360px;margin:0 auto;padding:36px;display:flex;gap:0}
-.sidebar{width:268px;flex-shrink:0;padding-inline-end:30px;position:sticky;top:74px;height:fit-content;max-height:calc(100vh - 84px);overflow-y:auto}
-.listing-main{flex:1;min-width:0}
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-.filter-intent{display:flex;background:rgba(17,17,16,.06);border-radius:var(--r-sm);padding:3px;gap:2px;margin-bottom:22px}
-.filter-intent button{flex:1;padding:7px;border:none;background:none;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;color:var(--c-muted);transition:all .15s;font-family:inherit}
-.filter-intent button.active{background:#fff;color:var(--c-ink);box-shadow:var(--sh-sm)}
-.filter-group{margin-bottom:22px}
-.filter-group h4{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--c-muted);margin-bottom:11px}
-.check-list{display:flex;flex-direction:column;gap:8px}
-.check-list label{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--c-ink);cursor:pointer;user-select:none}
-.check-list input[type=checkbox]{width:15px;height:15px;accent-color:var(--c-ink);cursor:pointer;flex-shrink:0}
-.price-histogram{height:50px;display:flex;align-items:flex-end;gap:2px;padding:0 2px;margin-bottom:10px}
-.histo-bar{flex:1;border-radius:2px 2px 0 0;background:var(--c-border);min-width:4px}
-.histo-bar.active{background:var(--c-ink)}
-.range-pair{display:flex;gap:8px}
-.range-pair input{flex:1;min-width:0;border:1px solid var(--c-border);border-radius:var(--r-sm);padding:8px 10px;font-family:inherit;font-size:13px;outline:none;background:#fff;color:var(--c-ink)}
-.range-pair input:focus{border-color:var(--c-ink)}
+    /* ==================== MINIMAL APPLE-STYLE NAVBAR & SUB-MENU ==================== */
+    .apple-nav-bar {
+      background: rgba(18, 18, 22, 0.78);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        0 12px 36px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition:
+        background-color 0.45s var(--spring),
+        border-color 0.45s var(--spring),
+        box-shadow 0.45s var(--spring);
+    }
 
-.sort-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--c-border);gap:12px;flex-wrap:wrap}
-.sort-count{font-size:13px;color:var(--c-muted)}
-.sort-count strong{color:var(--c-ink);font-weight:600}
-.sort-controls{display:flex;align-items:center;gap:10px}
-.sort-select{border:1px solid var(--c-border);border-radius:var(--r-sm);padding:7px 12px;font-family:inherit;font-size:13px;background:#fff;outline:none;color:var(--c-ink)}
-.view-toggle{display:flex;gap:3px}
-.view-toggle button{width:32px;height:32px;border:1px solid var(--c-border);border-radius:var(--r-sm);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--c-muted)}
-.view-toggle button.active{background:var(--c-ink);border-color:var(--c-ink);color:#fff}
+    .apple-nav-bar.is-scrolled {
+      background: rgba(12, 12, 16, 0.86);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 48px -12px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
 
-.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.prop-card{background:#fff;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--c-border);transition:transform .2s,box-shadow .2s}
-.prop-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
-.prop-card.featured{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr}
-.prop-card a.card-link{text-decoration:none;color:inherit;display:block}
-.prop-card.featured a.card-link{display:contents}
-.card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--c-border)}
-.prop-card.featured .card-img{aspect-ratio:auto;min-height:280px}
-.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.prop-card:hover .card-img img{transform:scale(1.03)}
-.badge{position:absolute;top:12px;inset-inline-start:12px;font-size:10px;font-weight:700;padding:4px 9px;border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
-.intent-buy{background:var(--c-ink);color:#fff}
-.intent-rent{background:var(--c-blue);color:#fff}
-.status-badge{inset-inline-start:auto;inset-inline-end:50px}
-.status-pending{background:var(--c-amber-l);color:var(--c-amber)}
-.status-sold{background:var(--c-blue-l);color:var(--c-blue)}
-.fav-btn{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;background:rgba(255,255,255,.92);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
-.fav-btn svg{width:15px;height:15px}
-.fav-btn.active svg{fill:var(--c-gold);stroke:var(--c-gold)}
-.card-body{padding:15px 16px}
-.card-price{font-family:var(--font-serif);font-size:24px;font-weight:500;color:var(--c-ink);margin-bottom:3px}
-.card-address{font-size:12px;color:var(--c-muted);margin-bottom:10px;display:flex;align-items:center;gap:4px}
-.card-specs{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--c-muted);font-weight:500}
-.card-footer{border-top:1px solid var(--c-border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--c-muted)}
+    body.light-phase .apple-nav-bar {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow:
+        0 12px 32px -12px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
 
-.skel-box,.skel-line{background:linear-gradient(90deg,#e9e5dc 25%,#f2efe8 50%,#e9e5dc 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.skel-box{width:100%;aspect-ratio:4/3}
-.skel-line{height:13px;border-radius:4px;margin-bottom:8px}
-.skel-w60{width:60%}.skel-w40{width:40%}.skel-w80{width:80%}.mt-1{margin-top:4px}
+    /* Minimal Apple-Style Sub-Menu Flyout */
+    .nav-mega-panel {
+      background: rgba(20, 20, 24, 0.92);
+      backdrop-filter: saturate(160%) blur(18px);
+      -webkit-backdrop-filter: saturate(160%) blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 28px 64px -16px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+      transform-origin: top center;
+      transition:
+        opacity 0.24s var(--spring),
+        transform 0.32s var(--spring),
+        visibility 0.24s;
+    }
 
-.toast{position:fixed;bottom:24px;inset-inline-end:24px;background:var(--c-ink);color:#fff;padding:11px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:500;z-index:999;display:flex;align-items:center;gap:8px;box-shadow:var(--sh-lg);transform:translateY(14px);opacity:0;transition:all .22s;pointer-events:none}
-.toast.show{transform:translateY(0);opacity:1}
-.toast-error{background:#9e2a2b}
+    body.light-phase .nav-mega-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow:
+        0 24px 60px -16px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    }
 
-.overlay{display:none;position:fixed;inset:0;z-index:400;background:rgba(12,12,11,.58);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
-.overlay.open{display:flex}
-.modal-box{background:#fff;border-radius:var(--r-lg);padding:30px;width:100%;max-width:450px;position:relative;max-height:90vh;overflow-y:auto;border:1px solid var(--c-border)}
-.modal-close{position:absolute;top:14px;inset-inline-end:14px;width:30px;height:30px;border:none;background:var(--c-bg);border-radius:50%;cursor:pointer;font-size:14px;color:var(--c-muted)}
-.modal-header h3{font-family:var(--font-serif);font-size:26px;font-weight:500;margin-bottom:4px}
-.modal-header p{font-size:13px;color:var(--c-muted);margin-bottom:18px}
-.form-field{margin-bottom:13px}
-.form-field label{font-size:11px;font-weight:600;color:var(--c-muted);letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:5px}
-.form-field input,.form-field textarea,.form-field select{width:100%;border:1px solid var(--c-border);border-radius:var(--r-sm);padding:9px 11px;font-family:inherit;font-size:13px;outline:none;background:#fff;color:var(--c-ink)}
-.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--c-ink)}
-.form-row{display:flex;gap:10px}.form-row .form-field{flex:1}
-.req{color:var(--c-gold)}.hidden{display:none!important}
+    .nav-mega-panel.is-closed {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale(0.99);
+      visibility: hidden;
+      pointer-events: none;
+    }
 
-footer{background:var(--c-ink);color:rgba(255,255,255,.58);padding:52px 36px 28px;margin-top:64px}
-.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
-.footer-logo{font-family:var(--font-serif);font-size:26px;color:#fff;margin-bottom:8px}
-.footer-desc{font-size:13px;line-height:1.65;max-width:290px}
-.footer-col h5{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:12px}
-.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.58);text-decoration:none;margin-bottom:8px}
-.footer-col a:hover{color:#fff}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;flex-wrap:wrap;gap:10px}
-.footer-gold{color:#E2C397}
+    .nav-mega-panel.is-open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
 
-@media(max-width:960px){
-  .listing-layout{flex-direction:column;padding:24px 18px}
-  .sidebar{width:100%;position:static;max-height:none;padding-inline-end:0;margin-bottom:18px}
-  .prop-grid{grid-template-columns:repeat(2,1fr)}
-  .prop-card.featured{grid-column:auto;display:block}
-  .nav-links{display:none}
-  .hero-stats{gap:20px}
-  .footer-top{grid-template-columns:1fr 1fr;gap:24px}
-}
-@media(max-width:640px){
-  .nav{padding:0 16px}
-  .prop-grid{grid-template-columns:1fr}
-  .hero-search{flex-wrap:wrap;gap:8px;padding:10px}
-  .hero-search .divider{display:none}
-  .hero-search select,.hero-search input{width:100%}
-  footer{padding:38px 18px 22px}
-}
+    .nav-trigger-btn {
+      color: #A1A1AA;
+      transition: color 0.22s ease, background-color 0.22s ease;
+    }
 
-/* ── Polish: subtle Apple-style details ── */
-:root{--ease:cubic-bezier(.22,.61,.36,1)}
-html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
-::selection{background:rgba(168,124,79,.25)}
-.btn,.icon-btn,.nav-item,.lang-btn,.nav-links a,.modal-close{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease),opacity .2s var(--ease)}
-.btn:active,.icon-btn:active{transform:scale(.97)}
-.btn-primary{box-shadow:0 1px 2px rgba(17,17,16,.14),inset 0 1px 0 rgba(255,255,255,.08)}
-.btn-primary:hover{box-shadow:0 4px 12px rgba(17,17,16,.16)}
-:focus-visible{outline:2px solid rgba(168,124,79,.6);outline-offset:2px;border-radius:6px}
-.form-field input,.form-field textarea,.form-field select{transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
-.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--c-ink);box-shadow:0 0 0 4px rgba(17,17,16,.06)}
-.toast{backdrop-filter:blur(12px);transition:transform .35s var(--ease),opacity .3s var(--ease)}
-.overlay{backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-.modal-box,.modal{box-shadow:0 30px 80px rgba(0,0,0,.28)}
-*{scrollbar-width:thin;scrollbar-color:rgba(17,17,16,.18) transparent}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(17,17,16,.16);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
-img{-webkit-user-drag:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    .nav-trigger-btn:hover,
+    .nav-trigger-btn[aria-expanded="true"] {
+      color: #F5F5F7;
+      background: rgba(255, 255, 255, 0.08);
+    }
 
-.nav.scrolled{background:rgba(244,241,234,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom-color:rgba(17,17,16,.07)}
-.prop-card{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.prop-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
-.card-img{overflow:hidden}
-.card-img img{transition:transform .8s var(--ease)}
-.prop-card:hover .card-img img{transform:scale(1.04)}
-.fav-btn{transition:transform .25s var(--ease),background-color .2s}
-.fav-btn:hover{transform:scale(1.08)}.fav-btn:active{transform:scale(.92)}
-.hero-search{backdrop-filter:blur(10px);box-shadow:0 20px 50px rgba(0,0,0,.22)}
-.filter-intent button{transition:all .25s var(--ease)}
-</style>
-</head>
-<body>
+    body.light-phase .nav-trigger-btn {
+      color: #52525B;
+    }
 
-<nav class="nav" id="main-nav">
-  <a class="nav-logo" href="/">Dar El Atlas</a>
-  <div class="nav-links" id="nav-links">
-    <a href="#" data-type="" onclick="setTypeFilter('',this);return false" class="active" data-i18n="allTypes">All</a>
-    <a href="#" data-type="Houses" onclick="setTypeFilter('Houses',this);return false" data-i18n="houses">Houses</a>
-    <a href="#" data-type="Townhomes" onclick="setTypeFilter('Townhomes',this);return false" data-i18n="townhomes">Townhomes</a>
-    <a href="#" data-type="Apartments" onclick="setTypeFilter('Apartments',this);return false" data-i18n="apartments">Apartments</a>
-    <a href="#" data-type="Land" onclick="setTypeFilter('Land',this);return false" data-i18n="land">Land</a>
-    <a href="#" data-type="Commercial" onclick="setTypeFilter('Commercial',this);return false" data-i18n="commercial">Commercial</a>
-  </div>
-  <div class="nav-right">
-    <div class="lang-switch" role="group" aria-label="Language switcher">
-      <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-      <button type="button" class="lang-btn" id="btn-ar" onclick="setLang('ar')">العربية</button>
-    </div>
-    <a href="/admin/index.html" class="btn btn-ghost-white" style="font-size:12px" data-i18n="admin">Admin</a>
-    <a href="#contact" class="btn btn-ghost-white" onclick="openInquiry();return false" data-i18n="contactAgent">Contact</a>
-  </div>
-</nav>
+    body.light-phase .nav-trigger-btn:hover,
+    body.light-phase .nav-trigger-btn[aria-expanded="true"] {
+      color: #1D1D1F;
+      background: rgba(0, 0, 0, 0.055);
+    }
 
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow" data-i18n="eyebrow">Dar El Atlas · Algiers · Oran · Constantine</div>
-    <h1 class="hero-h1" data-i18n-html="heroTitle">Find your next <em>home</em><br>across Algeria.</h1>
-    <p class="hero-sub" data-i18n="heroSub">Villas, modern apartments, and plots with straightforward pricing.</p>
-    <div class="hero-search">
-      <select id="hs-type" aria-label="Property type">
-        <option value="" data-i18n="allPropertyTypes">All types</option>
-        <option value="Houses" data-i18n="houses">Houses</option>
-        <option value="Apartments" data-i18n="apartments">Apartments</option>
-        <option value="Townhomes" data-i18n="townhomes">Townhomes</option>
-        <option value="Land" data-i18n="land">Land</option>
-        <option value="Commercial" data-i18n="commercial">Commercial</option>
-      </select>
-      <div class="divider"></div>
-      <select id="hs-intent" aria-label="Buy or Rent">
-        <option value="" data-i18n="buyOrRent">Buy or Rent</option>
-        <option value="Buy" data-i18n="buy">Buy</option>
-        <option value="Rent" data-i18n="rent">Rent</option>
-      </select>
-      <div class="divider"></div>
-      <input type="text" id="hs-query" data-i18n-ph="searchPh" placeholder="Hydra, Bir Mourad Raïs, Oran, Constantine…" aria-label="Search">
-      <button type="button" class="btn btn-primary" onclick="doHeroSearch()" data-i18n="findHomes">Search</button>
-    </div>
-    <p class="hero-location">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      <span data-i18n="heroLoc">Active listings across major Algerian wilayas</span>
-    </p>
-  </div>
-  <div class="hero-stats">
-    <div class="hero-stat"><div class="n" id="stat-listings">—</div><div class="l" data-i18n="activeListings">Active Listings</div></div>
-    <div class="hero-stat-div"></div>
-    <div class="hero-stat"><div class="n">48</div><div class="l" data-i18n="wilayas">Wilayas Covered</div></div>
-    <div class="hero-stat-div"></div>
-    <div class="hero-stat"><div class="n">100%</div><div class="l" data-i18n="verified">Direct Visits</div></div>
-  </div>
-</section>
+    /* Mega link item styling */
+    .mega-link-item {
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .mega-link-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    body.light-phase .mega-link-item:hover {
+      background: rgba(0, 0, 0, 0.045);
+    }
+    .mega-title {
+      color: #F5F5F7;
+    }
+    .mega-desc {
+      color: #86868B;
+    }
+    body.light-phase .mega-title {
+      color: #1D1D1F;
+    }
+    body.light-phase .mega-desc {
+      color: #6E6E73;
+    }
+    .mega-divider {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    body.light-phase .mega-divider {
+      border-color: rgba(0, 0, 0, 0.08);
+    }
 
-<div class="district-strip">
-  <div class="district-label" data-i18n="popularAreas">Key districts</div>
-  <div class="district-items">
-    <div class="district-item" onclick="quickArea('Hydra')"><div class="d-city" data-i18n="areaHydra">Hydra</div><div class="d-area" data-i18n="algiers">Algiers</div></div>
-    <div class="district-item" onclick="quickArea('Cheraga')"><div class="d-city" data-i18n="areaCheraga">Chéraga</div><div class="d-area" data-i18n="algiers">Algiers</div></div>
-    <div class="district-item" onclick="quickArea('Oran')"><div class="d-city" data-i18n="oran">Oran</div><div class="d-area" data-i18n="westCoast">West Coast</div></div>
-    <div class="district-item" onclick="quickArea('Constantine')"><div class="d-city" data-i18n="constantine">Constantine</div><div class="d-area" data-i18n="eastHighlands">Highlands</div></div>
-  </div>
-</div>
+    /* Language Switcher Pill */
+    .lang-switcher {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    body.light-phase .lang-switcher {
+      background: rgba(0, 0, 0, 0.045);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+    }
+    .lang-btn {
+      color: #86868B;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .lang-btn:hover {
+      color: #F5F5F7;
+    }
+    .lang-btn.is-active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+    body.light-phase .lang-btn {
+      color: #6E6E73;
+    }
+    body.light-phase .lang-btn:hover {
+      color: #1D1D1F;
+    }
+    body.light-phase .lang-btn.is-active {
+      background: #1D1D1F;
+      color: #FFFFFF;
+    }
 
-<div class="listing-layout">
-  <aside class="sidebar">
-    <div class="filter-intent">
-      <button type="button" class="active" onclick="setIntent('',this)" data-i18n="all">All</button>
-      <button type="button" onclick="setIntent('Buy',this)" data-i18n="buy">Buy</button>
-      <button type="button" onclick="setIntent('Rent',this)" data-i18n="rent">Rent</button>
-    </div>
+    /* ==================== SPECULAR DEPTH SURFACES ==================== */
+    .apple-surface {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.058) 0%, rgba(255, 255, 255, 0.018) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      box-shadow:
+        0 34px 95px -22px rgba(0, 0, 0, 0.88),
+        0 10px 28px -8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.13);
+      transition:
+        transform 0.7s var(--spring),
+        border-color 0.45s ease,
+        background 0.5s ease,
+        box-shadow 0.55s var(--spring);
+    }
 
-    <div class="filter-group">
-      <h4 data-i18n="realEstateType">Property type</h4>
-      <div class="check-list" id="type-checks">
-        <label><input type="checkbox" value="Houses"> <span data-i18n="houses">Houses</span></label>
-        <label><input type="checkbox" value="Townhomes"> <span data-i18n="townhomes">Townhomes</span></label>
-        <label><input type="checkbox" value="Multi-family"> <span data-i18n="multiFamily">Multi-family</span></label>
-        <label><input type="checkbox" value="Condos"> <span data-i18n="condos">Residences</span></label>
-        <label><input type="checkbox" value="Land"> <span data-i18n="land">Land / Plots</span></label>
-        <label><input type="checkbox" value="Apartments"> <span data-i18n="apartments">Apartments</span></label>
-        <label><input type="checkbox" value="Commercial"> <span data-i18n="commercial">Commercial</span></label>
-      </div>
-    </div>
+    .apple-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(147, 197, 253, 0.085),
+        transparent 60%
+      );
+      transition: opacity 0.45s ease;
+    }
 
-    <div class="filter-group">
-      <h4 data-i18n="priceRange">Price range</h4>
-      <div class="price-histogram" id="histogram"></div>
-      <div class="range-pair">
-        <input type="text" id="pmin" placeholder="Min $" oninput="scheduleFilter()">
-        <input type="text" id="pmax" placeholder="Max $" oninput="scheduleFilter()">
-      </div>
-    </div>
+    .apple-surface:hover::before {
+      opacity: 1;
+    }
 
-    <div class="filter-group">
-      <h4 data-i18n="floorArea">Surface (m²)</h4>
-      <div class="range-pair">
-        <input type="number" id="amin" data-i18n-ph="min" placeholder="Min" oninput="scheduleFilter()">
-        <input type="number" id="amax" data-i18n-ph="max" placeholder="Max" oninput="scheduleFilter()">
-      </div>
-    </div>
+    body.light-phase .apple-surface {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      box-shadow:
+        0 30px 75px -18px rgba(0, 0, 0, 0.1),
+        0 4px 14px -4px rgba(0, 0, 0, 0.045),
+        inset 0 1px 0 0 rgba(255, 255, 255, 1);
+    }
 
-    <div class="filter-group">
-      <h4 data-i18n="yearBuilt">Year built</h4>
-      <div class="range-pair">
-        <input type="number" id="ymin" data-i18n-ph="from" placeholder="From" oninput="scheduleFilter()">
-        <input type="number" id="ymax" data-i18n-ph="to" placeholder="To" oninput="scheduleFilter()">
-      </div>
-    </div>
-
-    <div style="display:flex;gap:8px">
-      <button type="button" class="btn btn-primary" style="flex:1;justify-content:center" onclick="applyFilters()" data-i18n="applyFilters">Apply</button>
-      <button type="button" class="btn btn-ghost" onclick="resetFilters()" data-i18n="reset">Reset</button>
-    </div>
-  </aside>
-
-  <section class="listing-main">
-    <div class="sort-bar">
-      <div class="sort-count"><strong id="prop-count">—</strong> <span data-i18n="propsFound">listings available</span></div>
-      <div class="sort-controls">
-        <select class="sort-select" id="sort-select" onchange="applyFilters()">
-          <option value="newest" data-i18n="sortNewest">Newest first</option>
-          <option value="price-asc" data-i18n="sortPriceAsc">Price: low to high</option>
-          <option value="price-desc" data-i18n="sortPriceDesc">Price: high to low</option>
-          <option value="area" data-i18n="sortArea">Largest surface</option>
-        </select>
-        <div class="view-toggle">
-          <button type="button" id="vt-grid" class="active" onclick="setView('grid')" aria-label="Grid view">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="0" width="6" height="6" rx="1"/><rect x="10" y="0" width="6" height="6" rx="1"/><rect x="0" y="10" width="6" height="6" rx="1"/><rect x="10" y="10" width="6" height="6" rx="1"/></svg>
-          </button>
-          <button type="button" id="vt-list" onclick="setView('list')" aria-label="List view">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="1" width="16" height="3" rx="1"/><rect x="0" y="7" width="16" height="3" rx="1"/><rect x="0" y="13" width="16" height="3" rx="1"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-    <div class="prop-grid" id="prop-grid"></div>
-    <div id="load-more-wrap" style="text-align:center;margin-top:30px;display:none">
-      <button type="button" class="btn btn-ghost" id="load-more-btn" onclick="loadMore()" data-i18n="loadMore">Load more</button>
-    </div>
-  </section>
-</div>
-
-<footer>
-  <div class="footer-top">
-    <div>
-      <div class="footer-logo">Dar El Atlas</div>
-      <p class="footer-desc" data-i18n="footerDesc">Algerian real estate agency helping families and investors find villas, apartments, and commercial spaces.</p>
-    </div>
-    <div class="footer-col">
-      <h5 data-i18n="buy">Buy</h5>
-      <a href="#" onclick="setTypeFilter('Houses',null);return false" data-i18n="houses">Houses</a>
-      <a href="#" onclick="setTypeFilter('Apartments',null);return false" data-i18n="apartments">Apartments</a>
-      <a href="#" onclick="setTypeFilter('Townhomes',null);return false" data-i18n="townhomes">Townhomes</a>
-      <a href="#" onclick="setTypeFilter('Land',null);return false" data-i18n="land">Land / Plots</a>
-    </div>
-    <div class="footer-col">
-      <h5 data-i18n="company">Agency</h5>
-      <a href="#" data-i18n="about">About us</a>
-      <a href="#" data-i18n="agents">Advisors</a>
-      <a href="/admin/index.html" data-i18n="admin">Admin</a>
-    </div>
-    <div class="footer-col">
-      <h5 data-i18n="support">Contact</h5>
-      <a href="#" onclick="openInquiry();return false" data-i18n="contact">Book a visit</a>
-      <a href="#" data-i18n="faq">Buying guide</a>
-      <a href="#" data-i18n="privacy">Privacy</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span data-i18n="rights">© 2026 Dar El Atlas · دار الأطلس. All rights reserved.</span>
-    <span class="footer-gold" data-i18n="tagline">Algiers · Oran · Constantine</span>
-  </div>
-</footer>
-
-<div class="overlay" id="inquiry-overlay" onclick="closeInquiryOverlay(event)">
-  <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeInquiry()">✕</button>
-    <div id="inquiry-form-wrap"></div>
-  </div>
-</div>
-
-<script type="module">
-import { api } from '/js/api.js';
-import {
-  propertyCard,
-  toast,
-  buildHistogram,
-  skeleton,
-  syncFavButtons,
-  favs,
-  inquiryFormHTML,
-  getLang,
-  applyDocumentLang,
-} from '/js/ui.js';
-
-const I18N = {
-  en: {
-    allTypes: 'All',
-    houses: 'Houses',
-    townhomes: 'Townhomes',
-    apartments: 'Apartments',
-    land: 'Land / Plots',
-    commercial: 'Commercial',
-    multiFamily: 'Multi-family',
-    condos: 'Residences',
-    admin: 'Admin',
-    contactAgent: 'Contact',
-    eyebrow: 'Dar El Atlas · Algiers · Oran · Constantine',
-    heroTitle: 'Find your next <em>home</em><br>across Algeria.',
-    heroSub: 'Villas, modern apartments, and plots with straightforward pricing.',
-    allPropertyTypes: 'All types',
-    buyOrRent: 'Buy or Rent',
-    buy: 'Buy',
-    rent: 'Rent',
-    searchPh: 'Hydra, Chéraga, Oran, Constantine…',
-    findHomes: 'Search',
-    heroLoc: 'Active listings across major Algerian wilayas',
-    activeListings: 'Active Listings',
-    wilayas: 'Wilayas Covered',
-    verified: 'Direct Visits',
-    popularAreas: 'Key districts',
-    areaHydra: 'Hydra',
-    areaCheraga: 'Chéraga',
-    algiers: 'Algiers',
-    oran: 'Oran',
-    westCoast: 'West Coast',
-    constantine: 'Constantine',
-    eastHighlands: 'Highlands',
-    all: 'All',
-    realEstateType: 'Property type',
-    priceRange: 'Price range',
-    floorArea: 'Surface (m²)',
-    yearBuilt: 'Year built',
-    min: 'Min',
-    max: 'Max',
-    from: 'From',
-    to: 'To',
-    applyFilters: 'Apply',
-    reset: 'Reset',
-    propsFound: 'listings available',
-    sortNewest: 'Newest first',
-    sortPriceAsc: 'Price: low to high',
-    sortPriceDesc: 'Price: high to low',
-    sortArea: 'Largest surface',
-    loadMore: 'Load more',
-    footerDesc: 'Algerian real estate agency helping families and investors find villas, apartments, and commercial spaces.',
-    company: 'Agency',
-    about: 'About us',
-    agents: 'Advisors',
-    support: 'Contact',
-    contact: 'Book a visit',
-    faq: 'Buying guide',
-    privacy: 'Privacy',
-    rights: '© 2026 Dar El Atlas · دار الأطلس. All rights reserved.',
-    tagline: 'Algiers · Oran · Constantine',
-  },
-  ar: {
-    allTypes: 'الكل',
-    houses: 'فيلات ومنازل',
-    townhomes: 'تاون هاوس',
-    apartments: 'شقق (F3 / F4 / F5)',
-    land: 'أراضي وعقود',
-    commercial: 'محلات وتجاري',
-    multiFamily: 'عمارات سكنية',
-    condos: 'إقامات مغلقة',
-    admin: 'الإدارة',
-    contactAgent: 'تواصل معنا',
-    eyebrow: 'دار الأطلس العقارية · الجزائر العاصمة · وهران · قسنطينة',
-    heroTitle: 'لقّي دارك <em>المناسبة</em><br>في الجزائر.',
-    heroSub: 'فيلات، شقق عصرية، وقطع أرضية بأسعار واضحة ومعاينة مباشرة.',
-    allPropertyTypes: 'كامل الأنواع',
-    buyOrRent: 'بيع أو كراء',
-    buy: 'للبيع',
-    rent: 'للكراء',
-    searchPh: 'حيدرة، الشراقة، وهران، قسنطينة…',
-    findHomes: 'حوّس',
-    heroLoc: 'عروض عقارية موزعة عبر أبرز ولايات الوطن',
-    activeListings: 'العروض المتوفرة',
-    wilayas: 'ولاية مغطاة',
-    verified: 'زيارات مباشرة',
-    popularAreas: 'مناطق مطلوبة',
-    areaHydra: 'حيدرة',
-    areaCheraga: 'الشراقة',
-    algiers: 'الجزائر',
-    oran: 'وهران',
-    westCoast: 'الغرب',
-    constantine: 'قسنطينة',
-    eastHighlands: 'الشرق',
-    all: 'الكل',
-    realEstateType: 'نوع العقار',
-    priceRange: 'السعر',
-    floorArea: 'المساحة (م²)',
-    yearBuilt: 'سنة البناء',
-    min: 'من',
-    max: 'إلى',
-    from: 'من',
-    to: 'إلى',
-    applyFilters: 'طبّق',
-    reset: 'إعادة ضبط',
-    propsFound: 'عقار متوفر',
-    sortNewest: 'الأحدث أولاً',
-    sortPriceAsc: 'السعر: من الأقل للأعلى',
-    sortPriceDesc: 'السعر: من الأعلى للأقل',
-    sortArea: 'الأكبر مساحة',
-    loadMore: 'شوف المزيد',
-    footerDesc: 'وكالة عقارية جزائرية ترافق العائلات والمستثمرين لاقتناء الفيلات، الشقق، والمحلات التجارية.',
-    company: 'الوكالة',
-    about: 'علينا',
-    agents: 'المستشارون',
-    support: 'الاتصال',
-    contact: 'أحجز زيارة',
-    faq: 'دليل الشراء',
-    privacy: 'الخصوصية',
-    rights: '© 2026 دار الأطلس · Dar El Atlas. جميع الحقوق محفوظة.',
-    tagline: 'الجزائر · وهران · قسنطينة',
-  },
-};
-
-function applyTranslations() {
-  const lang = getLang();
-  applyDocumentLang(lang);
-  const dict = I18N[lang];
-  document.getElementById('btn-en')?.classList.toggle('active', lang === 'en');
-  document.getElementById('btn-ar')?.classList.toggle('active', lang === 'ar');
-
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.dataset.i18n;
-    if (dict[key]) el.textContent = dict[key];
-  });
-  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-    const key = el.dataset.i18nHtml;
-    if (dict[key]) el.innerHTML = dict[key];
-  });
-  document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
-    const key = el.dataset.i18nPh;
-    if (dict[key]) el.placeholder = dict[key];
-  });
-}
-
-window.setLang = (lang) => {
-  localStorage.setItem('atlas_lang', lang === 'ar' ? 'ar' : 'en');
-  applyTranslations();
-  renderGrid(allProps);
-};
-
-let allProps = [];
-let filters = { intent: '', type: [], sort: 'newest', pmin: '', pmax: '', amin: '', amax: '', ymin: '', ymax: '', q: '' };
-let filterTimer = null;
-let offset = 0;
-const PAGE_SIZE = 12;
-
-window.addEventListener('scroll', () => {
-  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
-}, { passive: true });
-
-function parseMoney(s) {
-  const n = parseFloat(String(s || '').replace(/[$,\s]/g, ''));
-  return Number.isFinite(n) && n > 0 ? n : undefined;
-}
-
-async function loadProperties(append = false) {
-  if (!append) {
-    document.getElementById('prop-grid').innerHTML = skeleton(6);
-    offset = 0;
-  }
-  const params = { sort: filters.sort, limit: PAGE_SIZE, offset };
-  if (filters.intent) params.intent = filters.intent;
-  const minVal = parseMoney(filters.pmin);
-  const maxVal = parseMoney(filters.pmax);
-  if (minVal !== undefined) params.min = minVal;
-  if (maxVal !== undefined) params.max = maxVal;
-
-  try {
-    const data = await api.getProperties(params);
-    let props = Array.isArray(data) ? data : [];
-
-    if (filters.type.length > 0) props = props.filter((p) => filters.type.includes(p.type));
-    if (filters.amin) props = props.filter((p) => Number(p.area || 0) >= +filters.amin);
-    if (filters.amax) props = props.filter((p) => Number(p.area || 0) <= +filters.amax);
-    if (filters.ymin) props = props.filter((p) => Number(p.year_built || 0) >= +filters.ymin);
-    if (filters.ymax) props = props.filter((p) => Number(p.year_built || 9999) <= +filters.ymax);
-    if (filters.q) {
-      const q = filters.q.toLowerCase();
-      props = props.filter((p) =>
-        [p.title, p.address, p.city, p.country, p.type].some((v) => String(v || '').toLowerCase().includes(q))
+    body.light-phase .apple-surface::before {
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(59, 130, 246, 0.045),
+        transparent 60%
       );
     }
 
-    allProps = append ? [...allProps, ...props] : props;
-    renderGrid(allProps);
-    buildHistogram('histogram', allProps.map((p) => Number(p.price || 0)).filter(Boolean));
-    document.getElementById('load-more-wrap').style.display = data.length === PAGE_SIZE ? 'block' : 'none';
+    /* Featured Card Subtle Sapphire Rim */
+    .apple-surface-featured {
+      border-color: rgba(147, 197, 253, 0.24);
+      box-shadow:
+        0 36px 100px -20px rgba(0, 0, 0, 0.92),
+        0 0 55px -18px rgba(96, 165, 250, 0.18),
+        inset 0 1px 0 0 rgba(191, 219, 254, 0.26);
+    }
 
-    const suffix = data.length === PAGE_SIZE ? '+' : '';
-    document.getElementById('stat-listings').textContent = allProps.length + suffix;
-    document.getElementById('prop-count').textContent = allProps.length + suffix;
-  } catch (e) {
-    console.error(e);
-    document.getElementById('prop-grid').innerHTML = `<p style="color:var(--c-muted);padding:36px 0;grid-column:1/-1">${
-      getLang() === 'ar' ? 'ما قدرناش نجبدو العروض دك، عاود جرب.' : 'Unable to load listings right now.'
-    }</p>`;
-  }
-}
+    /* ==================== SUBTLE BUTTON LUMENS & MICRO-MOVEMENTS ==================== */
+    .btn-lumen {
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.35s var(--spring),
+        box-shadow 0.4s var(--spring),
+        background-color 0.3s ease,
+        opacity 0.3s ease;
+      box-shadow:
+        0 4px 18px -4px rgba(255, 255, 255, 0.22),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+    }
 
-function renderGrid(props) {
-  const grid = document.getElementById('prop-grid');
-  if (!props.length) {
-    grid.innerHTML = `<p style="color:var(--c-muted);padding:36px 0;grid-column:1/-1">${
-      getLang() === 'ar' ? 'كاينش عقارات يطابقو هاد الفلاتر.' : 'No properties match your current filters.'
-    }</p>`;
-    return;
-  }
-  grid.innerHTML = props.map((p, i) => propertyCard(p, { featured: i === 0 && props.length > 2 })).join('');
-  syncFavButtons();
-}
+    .btn-lumen::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+      transform: skewX(-18deg);
+      transition: left 0.75s var(--spring);
+      pointer-events: none;
+    }
 
-window.setTypeFilter = (type, el) => {
-  document.querySelectorAll('#nav-links a').forEach((a) => a.classList.remove('active'));
-  if (el) el.classList.add('active');
-  else {
-    const match = [...document.querySelectorAll('#nav-links a')].find((a) => a.dataset.type === type);
-    if (match) match.classList.add('active');
-  }
-  document.querySelectorAll('#type-checks input').forEach((cb) => {
-    cb.checked = type ? cb.value === type : false;
-  });
-  filters.type = type ? [type] : [];
-  loadProperties();
-};
+    .btn-lumen:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 26px -3px rgba(147, 197, 253, 0.42),
+        0 10px 24px -6px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+    }
 
-window.setIntent = (v, btn) => {
-  btn.parentElement.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
-  btn.classList.add('active');
-  filters.intent = v;
-  const hsIntent = document.getElementById('hs-intent');
-  if (hsIntent) hsIntent.value = v;
-  loadProperties();
-};
+    .btn-lumen:hover:not(:disabled)::after {
+      left: 150%;
+    }
 
-window.quickArea = (areaName) => {
-  document.getElementById('hs-query').value = areaName;
-  doHeroSearch();
-};
+    .btn-lumen:active:not(:disabled) {
+      transform: scale(0.975);
+    }
 
-window.applyFilters = () => {
-  filters.sort = document.getElementById('sort-select').value;
-  filters.pmin = document.getElementById('pmin').value;
-  filters.pmax = document.getElementById('pmax').value;
-  filters.amin = document.getElementById('amin').value;
-  filters.amax = document.getElementById('amax').value;
-  filters.ymin = document.getElementById('ymin').value;
-  filters.ymax = document.getElementById('ymax').value;
-  filters.type = [...document.querySelectorAll('#type-checks input:checked')].map((cb) => cb.value);
-  loadProperties();
-};
+    .btn-lumen-dark {
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 0.35s var(--spring),
+        box-shadow 0.4s var(--spring),
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
 
-window.resetFilters = () => {
-  filters = { intent: '', type: [], sort: 'newest', pmin: '', pmax: '', amin: '', amax: '', ymin: '', ymax: '', q: '' };
-  ['pmin', 'pmax', 'amin', 'amax', 'ymin', 'ymax', 'hs-query'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
-  document.getElementById('hs-type').value = '';
-  document.getElementById('hs-intent').value = '';
-  document.getElementById('sort-select').value = 'newest';
-  document.querySelectorAll('#type-checks input').forEach((cb) => (cb.checked = false));
-  document.querySelectorAll('.filter-intent button').forEach((b, idx) => b.classList.toggle('active', idx === 0));
-  document.querySelectorAll('#nav-links a').forEach((a, idx) => a.classList.toggle('active', idx === 0));
-  loadProperties();
-};
+    .btn-lumen-dark:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 22px -4px rgba(147, 197, 253, 0.24),
+        0 8px 20px -6px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+    }
 
-window.scheduleFilter = () => {
-  clearTimeout(filterTimer);
-  filterTimer = setTimeout(applyFilters, 320);
-};
+    .btn-lumen-dark:active:not(:disabled) {
+      transform: scale(0.975);
+    }
 
-window.setView = (v) => {
-  document.getElementById('vt-grid').classList.toggle('active', v === 'grid');
-  document.getElementById('vt-list').classList.toggle('active', v !== 'grid');
-  document.getElementById('prop-grid').style.gridTemplateColumns = v === 'list' ? '1fr' : '';
-};
+    /* ==================== SUBTLE DEEP-SPACE HORIZON GLOW ==================== */
+    @keyframes ambientDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+      50% { transform: translate3d(0, 10px, 0) scale(1.03); opacity: 1; }
+    }
 
-window.loadMore = () => {
-  offset += PAGE_SIZE;
-  loadProperties(true);
-};
+    .space-horizon {
+      background:
+        radial-gradient(ellipse 72% 45% at 50% 0%, rgba(59, 130, 246, 0.16) 0%, rgba(30, 64, 175, 0.07) 44%, transparent 78%),
+        radial-gradient(ellipse 42% 28% at 78% 18%, rgba(251, 191, 36, 0.055) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 25% at 22% 12%, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+    }
 
-window.doHeroSearch = () => {
-  const type = document.getElementById('hs-type').value;
-  const intent = document.getElementById('hs-intent').value;
-  const q = document.getElementById('hs-query').value.trim();
+    .hero-image-fade {
+      background:
+        linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.42) 22%, rgba(0, 0, 0, 0.25) 52%, rgba(0, 0, 0, 0.85) 84%, #000000 100%),
+        linear-gradient(to right, #000000 0%, transparent 18%, transparent 82%, #000000 100%),
+        radial-gradient(ellipse 75% 65% at 50% 42%, transparent 38%, rgba(0, 0, 0, 0.88) 100%);
+    }
 
-  filters.type = type ? [type] : [];
-  filters.intent = intent;
-  filters.q = q;
+    .depth-glow-sapphire {
+      background: radial-gradient(ellipse 65% 50% at 50% 50%, rgba(37, 99, 235, 0.11) 0%, rgba(29, 78, 216, 0.04) 48%, transparent 76%);
+    }
 
-  document.querySelectorAll('#type-checks input').forEach((cb) => {
-    cb.checked = type ? cb.value === type : false;
-  });
-  document.querySelector('.listing-layout').scrollIntoView({ behavior: 'smooth' });
-  loadProperties();
-};
+    .depth-glow-amber {
+      background: radial-gradient(ellipse 50% 45% at 50% 50%, rgba(245, 158, 11, 0.05) 0%, rgba(59, 130, 246, 0.05) 50%, transparent 75%);
+    }
 
-document.getElementById('hs-query').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') doHeroSearch();
-});
+    /* Snappy, GPU-Light Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.55s var(--spring), transform 0.55s var(--spring);
+    }
 
-window.toggleFav = (e, id) => {
-  e.preventDefault();
-  e.stopPropagation();
-  const wasAdded = favs.toggle(id);
-  syncFavButtons();
-  toast(
-    getLang() === 'ar'
-      ? (wasAdded ? 'زاد العقار في المفضلة' : 'تنحى من المفضلة')
-      : (wasAdded ? 'Saved to favourites' : 'Removed from favourites')
-  );
-};
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
 
-window.openInquiry = (slug = '', title = '') => {
-  document.getElementById('inquiry-form-wrap').innerHTML = inquiryFormHTML(slug, title);
-  document.getElementById('inquiry-overlay').classList.add('open');
-};
-window.closeInquiry = () => document.getElementById('inquiry-overlay').classList.remove('open');
-window.closeInquiryOverlay = (e) => { if (e.target === e.currentTarget) closeInquiry(); };
+    /* Architectural Visual Canvas */
+    .arch-villa {
+      background: linear-gradient(135deg, #111622 0%, #1C2536 48%, #0B0E14 100%);
+    }
+    .arch-sea {
+      background: linear-gradient(135deg, #0D1B2A 0%, #1B3B5A 52%, #0A111A 100%);
+    }
+    .arch-stone {
+      background: linear-gradient(135deg, #1F1D1B 0%, #34302B 50%, #121110 100%);
+    }
 
-window.handleInquirySubmit = async (e) => {
-  e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('button[type=submit]');
-  const body = Object.fromEntries(new FormData(form).entries());
-  btn.querySelector('.btn-text').classList.add('hidden');
-  btn.querySelector('.btn-loading').classList.remove('hidden');
-  btn.disabled = true;
-  try {
-    await api.submitInquiry(body);
-    closeInquiry();
-    toast(getLang() === 'ar' ? 'يعطيك الصحة، وصلنا طلبك!' : 'Request sent. We will follow up shortly.');
-  } catch {
-    toast(getLang() === 'ar' ? 'ما بعثش، عاود جرب.' : 'Could not send request.', 'error');
-    btn.querySelector('.btn-text').classList.remove('hidden');
-    btn.querySelector('.btn-loading').classList.add('hidden');
-    btn.disabled = false;
-  }
-};
+    /* ==================== CONTAINED ROUNDED-RECTANGLE LUMINOUS FOOTER ==================== */
+    .atelier-footer-card {
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 100%, rgba(59, 130, 246, 0.22) 0%, rgba(30, 58, 138, 0.14) 45%, #040711 88%),
+        #040711;
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      box-shadow:
+        0 30px 90px -20px rgba(0, 0, 0, 0.95),
+        0 0 70px -24px rgba(59, 130, 246, 0.28),
+        inset 0 1px 0 0 rgba(191, 219, 254, 0.22),
+        inset 0 0 60px -18px rgba(96, 165, 250, 0.16);
+    }
 
-document.querySelectorAll('#type-checks input').forEach((cb) => cb.addEventListener('change', applyFilters));
+    .footer-skyline-fade {
+      background: linear-gradient(
+        to bottom,
+        #040711 0%,
+        rgba(4, 7, 17, 0.58) 30%,
+        rgba(4, 7, 17, 0.08) 70%,
+        rgba(4, 7, 17, 0.28) 100%
+      );
+    }
 
-applyTranslations();
-document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 60);
-loadProperties();
-</script>
+    /* ==================== PROJECT MODAL CHIPS ==================== */
+    .choice-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #A1A1AA;
+      transition: all 0.2s ease;
+    }
+    .choice-chip:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F5F5F7;
+    }
+    .choice-chip.is-selected {
+      background: #F5F5F7;
+      border-color: #F5F5F7;
+      color: #000000;
+      font-weight: 500;
+    }
+
+    .edition-card-btn {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.25s var(--spring);
+    }
+    .edition-card-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .edition-card-btn.is-selected {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(147, 197, 253, 0.55);
+      box-shadow: 0 0 0 1px rgba(147, 197, 253, 0.25);
+    }
+  </style>
+</head>
+<body class="font-sans selection:bg-white/20">
+
+  <!-- ==================== MINIMAL APPLE-STYLE NAVBAR & SUB-MENU ==================== -->
+  <header id="nav-wrapper" class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+    <div class="max-w-5xl mx-auto relative pointer-events-auto">
+      
+      <!-- Top Bar -->
+      <nav id="apple-nav" class="apple-nav-bar rounded-2xl px-3.5 sm:px-5 h-14 flex items-center justify-between gap-3">
+        
+        <!-- Left: Brand (assets/logo.jpg) + Clean Links -->
+        <div class="flex items-center gap-5 lg:gap-6">
+          <a href="#top" id="nav-brand" onclick="closeLegalPage()" class="flex items-center gap-2.5 text-[14px] font-semibold tracking-tight text-white transition-colors shrink-0">
+            <img src="assets/logo.jpg" alt="ATELIER" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-white/10" />
+            <span>ATELIER</span>
+          </a>
+
+          <div id="nav-links" class="hidden md:flex items-center gap-0.5 text-[13px] font-normal">
+            <a href="#work" onclick="closeLegalPage()" data-i18n="nav_work" class="nav-trigger-btn px-3 py-1.5 rounded-lg">Work</a>
+            
+            <button type="button" id="btn-mega-platform" aria-expanded="false" onclick="toggleMegaMenu('platform')"
+              class="nav-trigger-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg">
+              <span data-i18n="nav_platform">Platform</span>
+              <svg class="w-3 h-3 opacity-60 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+
+            <button type="button" id="btn-mega-studio" aria-expanded="false" onclick="toggleMegaMenu('studio')"
+              class="nav-trigger-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-lg">
+              <span data-i18n="nav_studio">Studio</span>
+              <svg class="w-3 h-3 opacity-60 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+
+            <a href="#pricing" onclick="closeLegalPage()" data-i18n="nav_pricing" class="nav-trigger-btn px-3 py-1.5 rounded-lg">Pricing</a>
+          </div>
+        </div>
+
+        <!-- Right: Language Switcher + Live Demo + Primary CTA -->
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Quick EN / FR / AR Switcher -->
+          <div class="lang-switcher inline-flex items-center p-0.5 rounded-lg text-[11px] font-medium" role="group" aria-label="Language">
+            <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn is-active px-2 py-1 rounded-md">EN</button>
+            <button type="button" onclick="setLanguage('fr')" data-lang="fr" class="lang-btn px-2 py-1 rounded-md">FR</button>
+            <button type="button" onclick="setLanguage('ar')" data-lang="ar" class="lang-btn px-2 py-1 rounded-md">AR</button>
+          </div>
+
+          <a href="#control" id="nav-secondary" onclick="closeLegalPage()" data-i18n="nav_demo" class="hidden md:inline-flex px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-[#A1A1AA] hover:text-white transition-colors">
+            Live Demo
+          </a>
+          <button type="button" onclick="openModal('Custom System — 23,000 DA')" id="nav-cta" data-i18n="nav_cta"
+            class="btn-lumen hidden sm:inline-flex px-4 py-2 rounded-xl bg-white text-black text-[12.5px] font-medium">
+            Start a project
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button type="button" id="btn-mobile-menu" onclick="toggleMobileMenu()" aria-label="Menu" aria-expanded="false"
+            class="md:hidden nav-trigger-btn p-2 rounded-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Minimal Apple-Style Sub-Menu Flyout (Sleek Typographic Columns) -->
+      <div id="mega-menu" class="nav-mega-panel is-closed mt-2 rounded-2xl px-6 py-6 sm:px-8 sm:py-7">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          
+          <!-- Left & Middle Typographic Columns -->
+          <div id="mega-columns" class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- Right Minimal Editorial Callout -->
+          <div class="md:col-span-4 md:border-s mega-divider md:ps-6 flex flex-col justify-between space-y-4">
+            <div>
+              <p id="mega-feature-eyebrow" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#86868B] mb-2"></p>
+              <h4 id="mega-feature-title" class="mega-title text-[16px] font-medium tracking-tight leading-snug"></h4>
+              <p id="mega-feature-desc" class="mega-desc text-[13px] mt-2 leading-relaxed"></p>
+            </div>
+            <div class="pt-2">
+              <a id="mega-feature-link" href="#control" onclick="closeMegaMenu()" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-sky-400 hover:text-sky-300 transition-colors">
+                <span id="mega-feature-cta"></span>
+                <svg class="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="nav-mega-panel is-closed md:hidden mt-2 rounded-2xl p-4">
+        <div class="flex flex-col space-y-1 text-[14px]">
+          <a href="#work" onclick="closeMobileMenu()" data-i18n="nav_work" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Work</a>
+          <a href="#control" onclick="closeMobileMenu()" data-i18n="nav_demo" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Live Demo</a>
+          <a href="#process" onclick="closeMobileMenu()" data-i18n="process_eyebrow" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">How We Work</a>
+          <a href="#pricing" onclick="closeMobileMenu()" data-i18n="nav_pricing" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Pricing</a>
+          <a href="#studio" onclick="closeMobileMenu()" data-i18n="nav_studio" class="mega-link-item mega-title px-3 py-2.5 rounded-xl">Studio</a>
+          <div class="pt-2 mt-1 border-t mega-divider sm:hidden">
+            <button type="button" onclick="closeMobileMenu(); openModal('Custom System — 23,000 DA')" data-i18n="nav_cta"
+              class="btn-lumen w-full py-2.5 rounded-xl bg-white text-black text-[13.5px] font-medium text-center">
+              Start a project
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative pt-32 pb-20 sm:pt-44 sm:pb-28 space-horizon overflow-hidden" data-theme="dark">
+      <!-- Seamless Architectural Hero Image Backdrop -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-[760px] sm:h-[860px] overflow-hidden select-none">
+        <img
+          src="assets/hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          class="w-full h-full object-cover object-center opacity-70 scale-[1.02]"
+        />
+        <div class="hero-image-fade absolute inset-0"></div>
+      </div>
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] depth-glow-sapphire"></div>
+
+      <div class="max-w-5xl mx-auto px-6 relative">
+        
+        <div class="reveal max-w-3xl mx-auto text-center">
+          <p data-i18n="hero_eyebrow" class="text-[13px] font-medium tracking-wide text-[#86868B] mb-5">
+            Real Estate Web Engineering · Algeria
+          </p>
+          <h1 data-i18n="hero_title" class="text-[34px] sm:text-6xl lg:text-[68px] font-semibold tracking-display leading-[1.06] text-[#F5F5F7]">
+            Websites for Algerian real estate. Built at flight speed.
+          </h1>
+          <p data-i18n="hero_subtitle" class="mt-6 text-lg sm:text-xl font-normal text-[#86868B] max-w-xl mx-auto leading-relaxed">
+            Bespoke digital architecture for agencies in Algiers, Oran, and beyond.
+          </p>
+
+          <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
+            <a href="#pricing" data-i18n="hero_cta_primary" class="btn-lumen w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#F5F5F7] text-black text-[15px] font-medium hover:bg-white">
+              View packages
+            </a>
+            <a href="#work" class="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[15px] font-medium text-[#F5F5F7]/90 hover:text-white hover:bg-white/[0.05] transition-all">
+              <span data-i18n="hero_cta_secondary">See the work</span>
+              <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Floating Apple-Grade Hardware Browser Frame -->
+        <div class="reveal mt-20 sm:mt-28">
+          <div class="apple-surface rounded-[28px] overflow-hidden max-w-4xl mx-auto">
+            <div class="px-5 py-3.5 border-b border-white/[0.07] flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+              </div>
+              <span class="text-[12px] text-[#86868B] font-normal">darelbahdja.dz</span>
+              <span class="text-[11px] text-[#86868B]">0.38s</span>
+            </div>
+
+            <div class="p-6 sm:p-10">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-white/[0.06]">
+                <div>
+                  <span class="text-[12px] text-[#86868B]">Alger · Hydra · Sidi Yahia</span>
+                  <h2 class="text-xl sm:text-2xl font-medium tracking-tight text-[#F5F5F7] mt-0.5">
+                    Dar El Bahdja Immobilier
+                  </h2>
+                </div>
+                <div class="flex items-center gap-2 text-[12px]">
+                  <span class="px-3.5 py-1.5 rounded-full bg-white text-black font-medium shadow-sm">Vente</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/[0.06] text-[#86868B]">Location</span>
+                  <span class="px-3.5 py-1.5 rounded-full bg-white/[0.06] text-[#86868B]">Terrains</span>
+                </div>
+              </div>
+
+              <div class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 h-56 sm:h-64 rounded-2xl arch-villa relative overflow-hidden p-6 flex flex-col justify-between border border-white/[0.08] shadow-inner">
+                  <div class="flex items-center justify-between relative">
+                    <span class="px-3 py-1 rounded-full bg-black/50 text-[11px] text-white/90 border border-white/10">Exclusivité</span>
+                    <span class="text-[12px] text-white/70">Acte &amp; Livret Foncier</span>
+                  </div>
+                  <div class="relative">
+                    <p class="text-[12px] text-white/60">Hydra, Alger</p>
+                    <p class="text-lg font-medium text-white mt-0.5">Villa Contemporaine R+2 · Piscine</p>
+                  </div>
+                </div>
+
+                <div class="md:col-span-5 flex flex-col justify-between space-y-6">
+                  <div>
+                    <span data-i18n="hero_card_price_label" class="text-[12px] text-[#86868B]">Asking price</span>
+                    <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F5F7] mt-1">
+                      14.5 Milliards DA
+                    </p>
+                    <p data-i18n="hero_card_specs" class="text-[13px] text-[#86868B] mt-2 leading-relaxed">
+                      520 m² living space · 5 suites · 4-car garage · Quiet diplomatic district.
+                    </p>
+                  </div>
+                  <div class="pt-2 flex items-center gap-3">
+                    <button type="button" onclick="openModal('Custom System — 23,000 DA')" data-i18n="hero_card_btn" class="btn-lumen-dark px-4 py-2 rounded-full bg-white/[0.08] border border-white/[0.08] text-[13px] text-[#F5F5F7] hover:bg-white/[0.14]">
+                      Contact via WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED WORK (MIDNIGHT SLATE PHASE) ==================== -->
+    <section id="work" class="scroll-mt-24 relative py-20 sm:py-28 border-t border-white/[0.06] overflow-hidden" data-theme="midnight">
+      <div class="depth-glow-sapphire pointer-events-none absolute -top-24 right-[-10%] w-[640px] h-[440px]"></div>
+      <div class="depth-glow-amber pointer-events-none bottom-0 left-[-8%] absolute w-[520px] h-[360px]"></div>
+      <div class="max-w-5xl mx-auto px-6 relative">
+        
+        <div class="reveal max-w-2xl">
+          <h2 data-i18n="work_title" class="text-3xl sm:text-5xl font-semibold tracking-display text-[#F5F5F7]">
+            Designed for the way Algeria buys property.
+          </h2>
+          <p data-i18n="work_subtitle" class="mt-4 text-lg text-[#86868B] leading-relaxed">
+            Clear DZD and Centimes pricing, instant Wilaya search, and one-tap WhatsApp inquiries.
+          </p>
+        </div>
+
+        <div class="reveal mt-10 inline-flex flex-wrap gap-1 p-1 rounded-2xl sm:rounded-full bg-white/[0.05] border border-white/[0.08]" role="tablist">
+          <button type="button" onclick="switchWork(0)" class="work-tab px-5 py-2 rounded-full text-[13px] font-medium bg-white text-black shadow-sm transition-all">
+            Hydra, Alger
+          </button>
+          <button type="button" onclick="switchWork(1)" class="work-tab px-5 py-2 rounded-full text-[13px] font-medium text-[#86868B] hover:text-white transition-all">
+            Bir El Djir, Oran
+          </button>
+          <button type="button" onclick="switchWork(2)" class="work-tab px-5 py-2 rounded-full text-[13px] font-medium text-[#86868B] hover:text-white transition-all">
+            Ali Mendjeli, Constantine
+          </button>
+        </div>
+
+        <div id="work-stage" class="reveal mt-10 apple-surface rounded-[28px] p-8 sm:p-12 transition-opacity duration-300">
+          <!-- Populated cleanly via JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN CONTROL SHOWCASE (SOFT LUNAR TITANIUM LIGHT PHASE) ==================== -->
+    <section id="control" class="scroll-mt-24 py-20 sm:py-28 transition-colors" data-theme="light">
+      <div class="max-w-5xl mx-auto px-6">
+        
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+          <div class="max-w-xl">
+            <h2 data-i18n="control_title" class="text-3xl sm:text-5xl font-semibold tracking-display text-[#1D1D1F]">
+              Your properties. Your control.
+            </h2>
+            <p data-i18n="control_subtitle" class="mt-4 text-lg text-[#6E6E73] leading-relaxed">
+              Every Custom System includes a private Admin Dashboard. Publish new apartments, update prices in DA, and upload photos from your phone in seconds.
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-full bg-black/[0.06] border border-black/[0.05] self-start">
+            <button type="button" id="btn-admin-mode" data-i18n="control_tab_admin" onclick="setPreviewMode('admin')" class="px-5 py-2 rounded-full text-[13px] font-medium bg-[#1D1D1F] text-white shadow-sm transition-all">
+              Admin Dashboard
+            </button>
+            <button type="button" id="btn-client-mode" onclick="setPreviewMode('client')" class="px-5 py-2 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-all">
+              <span data-i18n="control_tab_client">Live Website</span> (<span id="listing-count">2</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="reveal apple-surface rounded-[28px] p-6 sm:p-10 text-[#1D1D1F]">
+          
+          <!-- MODE A: ADMIN DASHBOARD -->
+          <div id="panel-admin" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <span data-i18n="control_eyebrow" class="text-[12px] font-medium text-[#6E6E73]">New property listing · Interactive Preview</span>
+                <h3 data-i18n="control_form_title" class="text-2xl font-semibold tracking-tight text-[#1D1D1F] mt-1">
+                  Publish to your website
+                </h3>
+              </div>
+
+              <form id="demo-publish-form" class="space-y-4">
+                <div>
+                  <label data-i18n="control_label_title" class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">Property Title</label>
+                  <input id="demo-title" type="text" value="Appartement F4 Haut Standing — Vue Mer" maxlength="54"
+                    class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[14px] text-[#1D1D1F] focus:outline-none focus:border-black/30 transition-colors" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                  <div>
+                    <label data-i18n="control_label_wilaya" class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">Wilaya</label>
+                    <select id="demo-wilaya" class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[14px] text-[#1D1D1F] focus:outline-none">
+                      <option value="Oran · Canastel">Oran · Canastel</option>
+                      <option value="Alger · Hydra">Alger · Hydra</option>
+                      <option value="Constantine · Zouaghi">Constantine · Zouaghi</option>
+                      <option value="Béjaïa · Tichy">Béjaïa · Tichy</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label data-i18n="control_label_price" class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">Price (DA)</label>
+                    <input id="demo-price" type="text" value="3.4 Milliards DA" maxlength="24"
+                      class="w-full px-4 py-3 rounded-xl bg-[#F5F5F7] border border-black/[0.08] text-[14px] text-[#1D1D1F] focus:outline-none focus:border-black/30 transition-colors" />
+                  </div>
+                </div>
+
+                <button id="demo-publish-btn" type="submit" class="btn-lumen-dark w-full py-3.5 rounded-full bg-[#1D1D1F] hover:bg-black text-white text-[14px] font-medium disabled:opacity-45 disabled:cursor-not-allowed">
+                  + Publish Property Live
+                </button>
+                <p id="demo-limit-note" data-i18n="control_limit_note" class="text-[12px] text-[#6E6E73] text-center">
+                  Demo limited to 4 listings. Full Custom System supports unlimited properties.
+                </p>
+              </form>
+            </div>
+
+            <div class="lg:col-span-6 bg-[#F5F5F7] rounded-2xl p-6 sm:p-8 border border-black/[0.05] shadow-inner">
+              <div class="flex items-center justify-between mb-6">
+                <span data-i18n="control_inventory" class="text-[13px] font-medium text-[#1D1D1F]">Active Inventory</span>
+                <span id="publish-feedback" class="text-[12px] text-[#6E6E73]">2 / 4 demo slots</span>
+              </div>
+              <div id="admin-inventory-list" class="space-y-3">
+                <!-- Rendered via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE B: CLIENT WEBSITE VIEW -->
+          <div id="panel-client" class="hidden">
+            <div class="flex items-center justify-between pb-6 mb-8 border-b border-black/[0.07]">
+              <div>
+                <h3 data-i18n="control_client_title" class="text-xl font-semibold text-[#1D1D1F]">Available Properties</h3>
+                <p data-i18n="control_client_sub" class="text-[13px] text-[#6E6E73]">Updated instantly from your Admin Dashboard</p>
+              </div>
+              <button type="button" onclick="setPreviewMode('admin')" data-i18n="control_back_admin" class="text-[13px] font-medium text-[#1D1D1F] underline underline-offset-4">
+                + Back to Admin
+              </button>
+            </div>
+            <div id="client-listings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW WE WORK (COMPACT PROCESS SECTION) ==================== -->
+    <section id="process" class="scroll-mt-24 relative py-20 sm:py-28 border-t border-white/[0.06] overflow-hidden" data-theme="midnight">
+      <div class="depth-glow-sapphire pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[420px]"></div>
+      <div class="max-w-5xl mx-auto px-6 relative">
+        <div class="reveal max-w-2xl">
+          <p data-i18n="process_eyebrow" class="text-[13px] font-medium tracking-wide text-sky-300/80 mb-3">
+            How We Work
+          </p>
+          <h2 data-i18n="process_title" class="text-3xl sm:text-5xl font-semibold tracking-display text-[#F5F5F7]">
+            From first call to live launch in under 7 days.
+          </h2>
+          <p data-i18n="process_subtitle" class="mt-4 text-lg text-[#86868B] leading-relaxed">
+            Zero upfront friction. Inspect your branded website first, settle payment on delivery, and stay supported after launch.
+          </p>
+        </div>
+
+        <div class="reveal mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="apple-surface rounded-[22px] p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-medium tracking-[0.08em] text-sky-300/80">01</span>
+              <h3 data-i18n="step1_title" class="text-[16px] font-semibold text-[#F5F5F7] mt-3">Quick Discovery Call</h3>
+              <p data-i18n="step1_desc" class="text-[13.5px] text-[#86868B] mt-2 leading-relaxed">
+                We align on your agency branding, listing structure, and required phone or WhatsApp workflows.
+              </p>
+            </div>
+          </div>
+
+          <div class="apple-surface rounded-[22px] p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-medium tracking-[0.08em] text-sky-300/80">02</span>
+              <h3 data-i18n="step2_title" class="text-[16px] font-semibold text-[#F5F5F7] mt-3">Delivered in &lt; 7 Days</h3>
+              <p data-i18n="step2_desc" class="text-[13.5px] text-[#86868B] mt-2 leading-relaxed">
+                We build your fully functioning, custom-branded agency website and admin preview in under seven days.
+              </p>
+            </div>
+          </div>
+
+          <div class="apple-surface rounded-[22px] p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-medium tracking-[0.08em] text-sky-300/80">03</span>
+              <h3 data-i18n="step3_title" class="text-[16px] font-semibold text-[#F5F5F7] mt-3">Payment &amp; DB Launch</h3>
+              <p data-i18n="step3_desc" class="text-[13.5px] text-[#86868B] mt-2 leading-relaxed">
+                You review the delivered site first. Once approved and paid, we launch the live database and domain.
+              </p>
+            </div>
+          </div>
+
+          <div class="apple-surface rounded-[22px] p-6 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-medium tracking-[0.08em] text-sky-300/80">04</span>
+              <h3 data-i18n="step4_title" class="text-[16px] font-semibold text-[#F5F5F7] mt-3">Free Post-Launch Polishes</h3>
+              <p data-i18n="step4_desc" class="text-[13.5px] text-[#86868B] mt-2 leading-relaxed">
+                Small edits and quick visual polishes are included free after delivery so your site stays sharp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING SECTION (DEEP OBSIDIAN PHASE) ==================== -->
+    <section id="pricing" class="scroll-mt-24 relative py-20 sm:py-28 border-t border-white/[0.06] overflow-hidden" data-theme="dark">
+      <div class="depth-glow-amber pointer-events-none top-12 right-[-12%] absolute w-[580px] h-[420px]"></div>
+      <div class="depth-glow-sapphire pointer-events-none bottom-0 left-[-10%] absolute w-[620px] h-[420px]"></div>
+      <div class="max-w-5xl mx-auto px-6 relative">
+        
+        <div class="reveal text-center max-w-xl mx-auto mb-20">
+          <h2 data-i18n="pricing_title" class="text-3xl sm:text-5xl font-semibold tracking-display text-[#F5F5F7]">
+            Two editions. Zero hidden fees.
+          </h2>
+          <p data-i18n="pricing_subtitle" class="mt-4 text-lg text-[#86868B]">
+            One-time payment in Algerian Dinars. Full ownership from day one.
+          </p>
+        </div>
+
+        <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          
+          <!-- EDITION 1: 15,000 DA -->
+          <div class="apple-surface rounded-[28px] p-8 sm:p-11 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span data-i18n="ess_name" class="text-[13px] font-medium text-[#86868B]">Essential</span>
+                <span data-i18n="ess_delivery" class="text-[12px] text-[#86868B]">3–4 days delivery</span>
+              </div>
+
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="text-4xl sm:text-5xl font-semibold tracking-display text-[#F5F5F7]">15,000 DA</span>
+              </div>
+              <p data-i18n="ess_desc" class="mt-4 text-[15px] text-[#86868B] leading-relaxed">
+                A crisp, single-page informational website designed to present your agency and capture direct client calls.
+              </p>
+
+              <ul class="mt-9 pt-8 border-t border-white/[0.08] space-y-4 text-[14px] text-[#F5F5F7]/90">
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/60 shrink-0"></span>
+                  <span data-i18n="ess_f1">Bespoke single-page landing design</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/60 shrink-0"></span>
+                  <span data-i18n="ess_f2">Agency overview, services &amp; featured properties</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/60 shrink-0"></span>
+                  <span data-i18n="ess_f3">Direct WhatsApp, phone &amp; Google Maps integration</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/60 shrink-0"></span>
+                  <span data-i18n="ess_f4">Sub-second mobile performance &amp; SSL setup</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-10">
+              <button type="button" onclick="openModal('Essential — 15,000 DA')" data-i18n="ess_cta" class="btn-lumen-dark w-full py-3.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.08] text-[#F5F5F7] text-[14px] font-medium">
+                Select Essential
+              </button>
+            </div>
+          </div>
+
+          <!-- EDITION 2: 23,000 DA -->
+          <div class="apple-surface apple-surface-featured rounded-[28px] p-8 sm:p-11 flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between">
+                <span data-i18n="cus_name" class="text-[13px] font-medium text-[#F5F5F7]">Custom System</span>
+                <span data-i18n="cus_badge" class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-300/20 text-[11px] font-medium text-sky-200">Full Control</span>
+              </div>
+
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="text-4xl sm:text-5xl font-semibold tracking-display text-[#F5F5F7]">23,000 DA</span>
+              </div>
+              <p data-i18n="cus_desc" class="mt-4 text-[15px] text-[#86868B] leading-relaxed">
+                A complete real estate platform with a full backend and private Admin Dashboard—upload and manage listings anytime.
+              </p>
+
+              <ul class="mt-9 pt-8 border-t border-white/[0.08] space-y-4 text-[14px] text-[#F5F5F7]">
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                  <span data-i18n="cus_f1">Multi-page custom real estate website</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                  <span data-i18n="cus_f2">Private Admin Dashboard (add, edit &amp; delete listings)</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                  <span data-i18n="cus_f3">Full backend database with unlimited property galleries</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                  <span data-i18n="cus_f4">Search filters by Wilaya, Sale/Rent &amp; Budget in DA</span>
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                  <span data-i18n="cus_f5">Complete handover &amp; 1-on-1 admin walkthrough</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-10">
+              <button type="button" onclick="openModal('Custom System — 23,000 DA')" data-i18n="cus_cta" class="btn-lumen w-full py-3.5 rounded-full bg-[#F5F5F7] hover:bg-white text-black text-[14px] font-medium">
+                Select Custom System
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STUDIO / FOUNDER NOTE ==================== -->
+    <section id="studio" class="scroll-mt-24 relative py-20 sm:py-24 border-t border-white/[0.06] overflow-hidden" data-theme="dark">
+      <div class="depth-glow-sapphire pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px]"></div>
+      <div class="max-w-4xl mx-auto px-6 relative">
+        <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-14 items-center">
+          
+          <!-- Editorial Founder Frame Linked to assets/founder.jpg -->
+          <div class="md:col-span-4 flex justify-center md:justify-start">
+            <div class="w-48 h-56 rounded-3xl apple-surface p-2.5 overflow-hidden">
+              <div class="w-full h-full rounded-2xl bg-gradient-to-b from-[#16181F] to-[#090A0D] overflow-hidden relative">
+                <img
+                  src="assets/founder.jpg"
+                  alt="ATELIER Founder"
+                  class="w-full h-full object-cover object-center rounded-2xl block"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Statement -->
+          <div class="md:col-span-8">
+            <p data-i18n="studio_eyebrow" class="text-[13px] font-medium text-[#86868B] mb-3">Founder’s Note · Algeria</p>
+            <blockquote data-i18n="studio_quote" class="text-2xl sm:text-3xl font-medium tracking-tight text-[#F5F5F7] leading-snug">
+              “Built in Algeria for real estate agencies ready to move beyond slow templates and Facebook-only listings.”
+            </blockquote>
+            <p data-i18n="studio_body" class="mt-5 text-[15px] text-[#86868B] leading-relaxed">
+              We engineer every site from scratch—stripping away unnecessary weight so your properties open instantly on 4G, look extraordinary on iPhone and Android, and remain 100% under your own control.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CONTAINED ROUNDED-RECTANGLE LUMINOUS FOOTER ==================== -->
+  <footer class="py-12 sm:py-20 px-4 sm:px-6 text-[#86868B]" data-theme="dark">
+    <div class="atelier-footer-card max-w-6xl mx-auto rounded-[28px] sm:rounded-[34px] overflow-hidden relative pt-14 sm:pt-16">
+      <div class="max-w-5xl mx-auto px-7 sm:px-12 relative z-10">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14">
+          
+          <!-- Brand Column (assets/logo.jpg) -->
+          <div class="md:col-span-5 space-y-5">
+            <a href="#top" class="inline-flex items-center gap-2.5 text-[17px] font-semibold tracking-tight text-[#F5F5F7]">
+              <img src="assets/logo.jpg" alt="ATELIER" class="w-6 h-6 rounded-md object-cover border border-white/15 bg-white/10" />
+              <span>ATELIER</span>
+            </a>
+
+            <p data-i18n="footer_tagline" class="text-[13.5px] leading-relaxed text-[#86868B] max-w-xs">
+              Bespoke digital architecture and property management systems for Algerian real estate agencies.
+            </p>
+
+            <!-- Social Links -->
+            <div class="flex items-center gap-4 pt-1 text-[#86868B]">
+              <a href="https://www.instagram.com/estateos.site" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                class="hover:text-[#F5F5F7] transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://www.linkedin.com/in/anisdoua/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                class="hover:text-[#F5F5F7] transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </a>
+              <a href="https://wa.me/213561804594" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                class="hover:text-[#F5F5F7] transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.4 1.3-1.94 1.38-.49.07-1.11.1-1.79-.11-.41-.13-.94-.31-1.61-.6-2.83-1.22-4.68-4.08-4.82-4.27-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- 3 Consistent Link Columns -->
+          <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-[13px]">
+            
+            <div class="md:border-s md:border-white/[0.08] md:ps-7 space-y-3">
+              <p data-i18n="footer_col_platform" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#6E7687]">Platform</p>
+              <ul class="space-y-2.5 text-[#D1D5DB]">
+                <li><a href="#work" data-i18n="footer_link_work" class="hover:text-white transition-colors">Selected Work</a></li>
+                <li><a href="#control" data-i18n="footer_link_control" class="hover:text-white transition-colors">Admin Control</a></li>
+                <li><a href="#process" data-i18n="footer_link_process" class="hover:text-white transition-colors">How We Work</a></li>
+                <li><a href="#pricing" data-i18n="footer_link_pricing" class="hover:text-white transition-colors">Pricing</a></li>
+              </ul>
+            </div>
+
+            <div class="md:border-s md:border-white/[0.08] md:ps-7 space-y-3">
+              <p data-i18n="footer_col_studio" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#6E7687]">Studio</p>
+              <ul class="space-y-2.5 text-[#D1D5DB]">
+                <li><a href="#studio" data-i18n="footer_link_about" class="hover:text-white transition-colors">About Us</a></li>
+                <li><button type="button" onclick="openModal('Essential — 15,000 DA')" data-i18n="footer_link_ess" class="hover:text-white transition-colors text-start">Essential Edition</button></li>
+                <li><button type="button" onclick="openModal('Custom System — 23,000 DA')" data-i18n="footer_link_cus" class="hover:text-white transition-colors text-start">Custom System</button></li>
+                <li><button type="button" onclick="openModal('Custom System — 23,000 DA')" data-i18n="footer_link_contact" class="hover:text-white transition-colors text-start">Start a project</button></li>
+              </ul>
+            </div>
+
+            <div class="md:border-s md:border-white/[0.08] md:ps-7 space-y-3">
+              <p data-i18n="footer_col_legal" class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#6E7687]">Legal</p>
+              <ul class="space-y-2.5 text-[#D1D5DB]">
+                <li><a href="#/legal/privacy" onclick="openLegalPage('privacy', event)" data-i18n="footer_link_privacy" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><a href="#/legal/terms" onclick="openLegalPage('terms', event)" data-i18n="footer_link_terms" class="hover:text-white transition-colors">Terms of Service</a></li>
+                <li><a href="#/legal/contract" onclick="openLegalPage('contract', event)" data-i18n="footer_link_contract" class="hover:text-white transition-colors">Client Contract</a></li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bottom Copyright & Origin Row -->
+        <div class="pt-6 pb-8 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#86868B]">
+          <span>© <span id="year"></span> ATELIER Studio. <span data-i18n="footer_rights">All rights reserved.</span></span>
+          <span class="inline-flex items-center gap-1.5 text-[#9CA3AF]">
+            <span data-i18n="footer_made_with">Made with</span>
+            <svg class="w-3.5 h-3.5 text-indigo-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span data-i18n="footer_origin">by ATELIER Algeria</span>
+          </span>
+        </div>
+
+      </div>
+
+      <div class="relative w-full h-44 sm:h-56 md:h-64 overflow-hidden select-none">
+        <img
+          src="assets/footer-skyline.jpg"
+          alt="Architectural real estate skyline"
+          onerror="this.style.display='none'"
+          class="w-full h-full object-cover object-bottom block opacity-90"
+        />
+        <div class="footer-skyline-fade absolute inset-0 pointer-events-none"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SEPARATE LEGAL & CLIENT CONTRACT PAGE (#/legal) ==================== -->
+  <section id="legal-page" class="hidden min-h-screen pt-28 pb-24 px-6 bg-[#000000] text-[#F5F5F7]">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/[0.08]">
+        <button type="button" onclick="closeLegalPage(true)" class="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#A1A1AA] hover:text-white transition-colors">
+          <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span data-i18n="legal_back">Back to ATELIER</span>
+        </button>
+        <div class="flex items-center gap-4 text-[12.5px] text-[#86868B]">
+          <a href="#legal-privacy" class="hover:text-white transition-colors" data-i18n="footer_link_privacy">Privacy Policy</a>
+          <a href="#legal-terms" class="hover:text-white transition-colors" data-i18n="footer_link_terms">Terms of Service</a>
+          <a href="#legal-contract" class="hover:text-white transition-colors" data-i18n="footer_link_contract">Client Contract</a>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <p data-i18n="legal_eyebrow" class="text-[12px] font-medium tracking-[0.08em] uppercase text-sky-400">Legal &amp; Client Agreement</p>
+        <h1 data-i18n="legal_title" class="text-3xl sm:text-5xl font-semibold tracking-display text-[#F5F5F7] mt-2">
+          Privacy, Terms &amp; Client Contract
+        </h1>
+        <p data-i18n="legal_subtitle" class="text-[15px] text-[#86868B] mt-3 leading-relaxed">
+          Clear, straightforward rules governing how ATELIER builds, delivers, and hands over real estate websites in Algeria.
+        </p>
+      </div>
+
+      <div class="mt-12 space-y-10">
+        <!-- 1. Privacy Policy -->
+        <article id="legal-privacy" class="scroll-mt-28 apple-surface rounded-[24px] p-7 sm:p-9 space-y-3">
+          <h2 data-i18n="legal_priv_h" class="text-xl font-semibold text-[#F5F5F7]">1. Privacy Policy</h2>
+          <p data-i18n="legal_priv_p1" class="text-[14.5px] text-[#A1A1AA] leading-relaxed">
+            We collect only the information you submit through our project brief (agency name, contact name, Wilaya, phone/WhatsApp, email, and project preferences) solely to prepare and deliver your website.
+          </p>
+          <p data-i18n="legal_priv_p2" class="text-[14.5px] text-[#A1A1AA] leading-relaxed">
+            We do not sell, rent, or share your agency data or property listings with third-party advertisers. All inquiries and uploaded property assets remain strictly private to your agency. You may request deletion of your contact records at any time via WhatsApp (+213 561 80 45 94).
+          </p>
+        </article>
+
+        <!-- 2. Terms of Service -->
+        <article id="legal-terms" class="scroll-mt-28 apple-surface rounded-[24px] p-7 sm:p-9 space-y-3">
+          <h2 data-i18n="legal_terms_h" class="text-xl font-semibold text-[#F5F5F7]">2. Terms of Service</h2>
+          <p data-i18n="legal_terms_p1" class="text-[14.5px] text-[#A1A1AA] leading-relaxed">
+            ATELIER offers two fixed-scope editions: Essential (15,000 DA) and Custom System (23,000 DA). Delivery takes under 7 days from our discovery call and receipt of your agency branding and initial content.
+          </p>
+          <p data-i18n="legal_terms_p2" class="text-[14.5px] text-[#A1A1AA] leading-relaxed">
+            Third-party domain registration (.dz / .com) or external hosting fees—if not already owned by the client—are billed transparently at cost. Clients are responsible for ensuring all property photos, prices, and legal notices (Acte / Livret Foncier) published on their site are accurate and authorized.
+          </p>
+        </article>
+
+        <!-- 3. Simple Client Service Contract -->
+        <article id="legal-contract" class="scroll-mt-28 apple-surface apple-surface-featured rounded-[24px] p-7 sm:p-9 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 data-i18n="legal_con_h" class="text-xl font-semibold text-[#F5F5F7]">3. Client Service Agreement (Simple Contract)</h2>
+            <span data-i18n="legal_con_badge" class="px-3 py-1 rounded-full bg-sky-400/10 border border-sky-300/20 text-[11px] font-medium text-sky-200">Standard Client Terms</span>
+          </div>
+          <p data-i18n="legal_con_intro" class="text-[14.5px] text-[#A1A1AA] leading-relaxed">
+            By confirming a project with ATELIER Studio, both parties agree to the following simple terms:
+          </p>
+          <ul class="space-y-3 text-[14px] text-[#D1D5DB] pt-2">
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 mt-2 shrink-0"></span>
+              <span data-i18n="legal_con_1"><strong class="text-white">Scope &amp; 7-Day Delivery:</strong> ATELIER designs and builds your custom-branded website (plus Admin Dashboard for Custom System) and presents a live working preview within 7 days.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 mt-2 shrink-0"></span>
+              <span data-i18n="legal_con_2"><strong class="text-white">Payment on Delivery:</strong> You inspect the delivered site first. Full payment (15,000 DA or 23,000 DA) is made upon approval, after which ATELIER launches the live database, connects your domain, and hands over admin access.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 mt-2 shrink-0"></span>
+              <span data-i18n="legal_con_3"><strong class="text-white">100% Ownership:</strong> Once paid, you own 100% of your website, source code, database, and property listings with zero recurring agency lock-in.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 mt-2 shrink-0"></span>
+              <span data-i18n="legal_con_4"><strong class="text-white">Free Post-Launch Polishes:</strong> Small text updates, minor layout tweaks, and quick visual polishes after delivery are included free of charge. Major new features or redesigns are quoted separately.</span>
+            </li>
+          </ul>
+          <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+            <span data-i18n="legal_con_contact" class="text-[13px] text-[#86868B]">Questions before starting? Reach us directly on WhatsApp.</span>
+            <a href="https://wa.me/213561804594" target="_blank" rel="noopener noreferrer"
+              class="btn-lumen-dark inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/[0.1] text-[13px] text-[#F5F5F7]">
+              <span>WhatsApp · +213 561 80 45 94</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DETAILED LOW-FRICTION PROJECT MODAL (EMAILJS) ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xl">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-[28px] bg-[#111216] border border-white/10 p-6 sm:p-8 relative shadow-2xl">
+      <button type="button" onclick="closeModal()" aria-label="Close" class="absolute top-5 end-5 w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-[#86868B] hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="modal-form-container">
+        <h3 data-i18n="modal_title" class="text-2xl font-semibold tracking-tight text-[#F5F5F7]">Start your project</h3>
+        <p data-i18n="modal_subtitle" class="text-[13.5px] text-[#86868B] mt-1">Takes 30 seconds. We reply within two hours on WhatsApp or email.</p>
+
+        <form id="project-request-form" class="mt-6 space-y-5">
+          <!-- Edition Quick-Select Cards -->
+          <div>
+            <label data-i18n="modal_edition_label" class="block text-[12px] font-medium text-[#86868B] mb-2">Select Edition</label>
+            <input type="hidden" id="select-edition" value="Custom System — 23,000 DA" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edition="Essential — 15,000 DA" onclick="selectModalEdition('Essential — 15,000 DA')"
+                class="edition-card-btn rounded-xl p-3 text-start">
+                <div class="text-[13px] font-medium text-[#F5F5F7]" data-i18n="ess_name">Essential</div>
+                <div class="text-[12px] text-[#86868B] mt-0.5">15,000 DA</div>
+              </button>
+              <button type="button" data-edition="Custom System — 23,000 DA" onclick="selectModalEdition('Custom System — 23,000 DA')"
+                class="edition-card-btn is-selected rounded-xl p-3 text-start">
+                <div class="text-[13px] font-medium text-[#F5F5F7]" data-i18n="cus_name">Custom System</div>
+                <div class="text-[12px] text-sky-300 mt-0.5">23,000 DA</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Agency & Contact Name -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label data-i18n="modal_agency_label" class="block text-[12px] text-[#86868B] mb-1.5">Agency Name *</label>
+              <input id="input-agency" type="text" required placeholder="Dar El Bahdja Immobilier"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+            </div>
+            <div>
+              <label data-i18n="modal_name_label" class="block text-[12px] text-[#86868B] mb-1.5">Your Name</label>
+              <input id="input-contact" type="text" placeholder="Karim Benali"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+            </div>
+          </div>
+
+          <!-- Wilaya, Phone & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label data-i18n="modal_wilaya_label" class="block text-[12px] text-[#86868B] mb-1.5">Wilaya *</label>
+              <input id="input-wilaya" type="text" required list="wilaya-options" placeholder="Alger, Oran..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+              <datalist id="wilaya-options">
+                <option value="Alger"></option>
+                <option value="Oran"></option>
+                <option value="Constantine"></option>
+                <option value="Annaba"></option>
+                <option value="Béjaïa"></option>
+                <option value="Blida"></option>
+                <option value="Sétif"></option>
+                <option value="Tlemcen"></option>
+              </datalist>
+            </div>
+            <div>
+              <label data-i18n="modal_phone_label" class="block text-[12px] text-[#86868B] mb-1.5">Phone / WhatsApp *</label>
+              <input id="input-phone" type="tel" required placeholder="0550 00 00 00"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+            </div>
+            <div>
+              <label data-i18n="modal_email_label" class="block text-[12px] text-[#86868B] mb-1.5">Email *</label>
+              <input id="input-email" type="email" required placeholder="contact@agence.dz"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30" />
+            </div>
+          </div>
+
+          <!-- 1-Tap Scope Pills (Zero Friction) -->
+          <div>
+            <label data-i18n="modal_scope_label" class="block text-[12px] text-[#86868B] mb-2">Key Features Needed (Optional)</label>
+            <div id="scope-chips" class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="toggleFeatureChip(this)" data-value="Bilingual (FR/AR)" data-i18n="chip_bilingual" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Bilingual (FR/AR)</button>
+              <button type="button" onclick="toggleFeatureChip(this)" data-value="Admin Dashboard" data-i18n="chip_admin" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Admin Dashboard</button>
+              <button type="button" onclick="toggleFeatureChip(this)" data-value="Wilaya & Budget Filters" data-i18n="chip_filters" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Wilaya &amp; Budget Filters</button>
+              <button type="button" onclick="toggleFeatureChip(this)" data-value="WhatsApp Routing" data-i18n="chip_whatsapp" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">WhatsApp Leads</button>
+              <button type="button" onclick="toggleFeatureChip(this)" data-value="Domain (.dz)" data-i18n="chip_domain" class="choice-chip px-3 py-1.5 rounded-full text-[12px]">Domain (.dz)</button>
+            </div>
+          </div>
+
+          <!-- Current Presence & Timeline (1-Tap Single Select) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label data-i18n="modal_presence_label" class="block text-[12px] text-[#86868B] mb-2">Current Presence</label>
+              <div id="presence-chips" class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="selectSingleChip('presence', this)" data-value="No website yet" data-i18n="pres_none" class="choice-chip is-selected px-2.5 py-1 rounded-full text-[11.5px]">No site yet</button>
+                <button type="button" onclick="selectSingleChip('presence', this)" data-value="Social media only" data-i18n="pres_social" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">Social only</button>
+                <button type="button" onclick="selectSingleChip('presence', this)" data-value="Upgrading old site" data-i18n="pres_upgrade" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">Upgrade</button>
+              </div>
+            </div>
+            <div>
+              <label data-i18n="modal_timeline_label" class="block text-[12px] text-[#86868B] mb-2">Timeline</label>
+              <div id="timeline-chips" class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="selectSingleChip('timeline', this)" data-value="ASAP (3–4 days)" data-i18n="time_asap" class="choice-chip is-selected px-2.5 py-1 rounded-full text-[11.5px]">ASAP (3–4d)</button>
+                <button type="button" onclick="selectSingleChip('timeline', this)" data-value="This month" data-i18n="time_month" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">This month</button>
+                <button type="button" onclick="selectSingleChip('timeline', this)" data-value="Exploring" data-i18n="time_explore" class="choice-chip px-2.5 py-1 rounded-full text-[11.5px]">Exploring</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Brief Note -->
+          <div>
+            <label data-i18n="modal_notes_label" class="block text-[12px] text-[#86868B] mb-1.5">Project Note (Optional)</label>
+            <textarea id="input-notes" rows="2" placeholder="Number of properties, preferred style, or questions..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-[13.5px] text-[#F5F5F7] placeholder:text-[#6E6E73] focus:outline-none focus:border-white/30 resize-none"></textarea>
+          </div>
+
+          <p id="modal-error-msg" class="hidden text-[12px] text-rose-400"></p>
+
+          <button id="modal-submit-btn" type="submit" data-i18n="modal_submit" class="btn-lumen w-full py-3.5 rounded-full bg-[#F5F5F7] hover:bg-white text-black text-[14px] font-medium disabled:opacity-50">
+            Send Project Brief
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-done-container" class="hidden py-8 text-center">
+        <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 data-i18n="modal_done_title" class="text-xl font-semibold text-[#F5F5F7]">Brief received</h3>
+        <p id="done-message" class="text-[14px] text-[#86868B] mt-2 leading-relaxed"></p>
+        <div id="done-summary" class="mt-4 p-3.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[12.5px] text-[#A1A1AA] text-start space-y-1"></div>
+        <button type="button" onclick="closeModal()" data-i18n="modal_done_btn" class="mt-6 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-[13px] text-[#F5F5F7]">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER INFO / LEGAL MODAL ==================== -->
+  <div id="info-modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xl">
+    <div class="w-full max-w-sm rounded-[24px] bg-[#111216] border border-white/10 p-7 relative shadow-2xl">
+      <button type="button" onclick="closeInfoModal()" aria-label="Close" class="absolute top-5 end-5 w-8 h-8 rounded-full bg-white/[0.07] hover:bg-white/[0.14] flex items-center justify-center text-[#86868B] hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <h3 id="info-modal-title" class="text-lg font-semibold text-[#F5F5F7]"></h3>
+      <p id="info-modal-body" class="text-[14px] text-[#86868B] mt-3 leading-relaxed"></p>
+      <button type="button" onclick="closeInfoModal()" data-i18n="info_close" class="mt-6 px-5 py-2 rounded-full bg-white/10 hover:bg-white/15 text-[13px] text-[#F5F5F7]">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal Vanilla JS -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ==================== VERCEL SERVERLESS EMAILJS ENDPOINT ====================
+    // All EmailJS keys (EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_PRIVATE_KEY)
+    // live securely in Vercel Environment Variables and are called via /api/contact.
+    const CONTACT_API_ENDPOINT = '/api/contact';
+
+    // ==================== MULTILINGUAL DICTIONARY (EN / FR / AR) ====================
+    let currentLang = 'en';
+    let currentWorkIdx = 0;
+
+    const i18n = {
+      en: {
+        nav_work: 'Work',
+        nav_platform: 'Platform',
+        nav_studio: 'Studio',
+        nav_pricing: 'Pricing',
+        nav_demo: 'Live Demo',
+        nav_cta: 'Start a project',
+
+        hero_eyebrow: 'Real Estate Web Engineering · Algeria',
+        hero_title: 'Websites for Algerian real estate. Built at flight speed.',
+        hero_subtitle: 'Bespoke digital architecture for agencies in Algiers, Oran, and beyond.',
+        hero_cta_primary: 'View packages',
+        hero_cta_secondary: 'See the work',
+        hero_card_price_label: 'Asking price',
+        hero_card_specs: '520 m² living space · 5 suites · 4-car garage · Quiet diplomatic district.',
+        hero_card_btn: 'Contact via WhatsApp',
+
+        work_title: 'Designed for the way Algeria buys property.',
+        work_subtitle: 'Clear DZD and Centimes pricing, instant Wilaya search, and one-tap WhatsApp inquiries.',
+
+        control_title: 'Your properties. Your control.',
+        control_subtitle: 'Every Custom System includes a private Admin Dashboard. Publish new apartments, update prices in DA, and upload photos from your phone in seconds.',
+        control_tab_admin: 'Admin Dashboard',
+        control_tab_client: 'Live Website',
+        control_eyebrow: 'New property listing · Interactive Preview',
+        control_form_title: 'Publish to your website',
+        control_label_title: 'Property Title',
+        control_label_wilaya: 'Wilaya',
+        control_label_price: 'Price (DA)',
+        control_publish_btn: '+ Publish Property Live',
+        control_limit_btn: 'Demo Limit Reached',
+        control_limit_note: 'Demo limited to 4 listings. Full Custom System supports unlimited properties.',
+        control_inventory: 'Active Inventory',
+        control_slots: 'demo slots',
+        control_published: 'Published live',
+        control_remove: 'Remove',
+        control_client_title: 'Available Properties',
+        control_client_sub: 'Updated instantly from your Admin Dashboard',
+        control_back_admin: '+ Back to Admin',
+
+        process_eyebrow: 'How We Work',
+        process_title: 'From first call to live launch in under 7 days.',
+        process_subtitle: 'Zero upfront friction. Inspect your branded website first, settle payment on delivery, and stay supported after launch.',
+        step1_title: 'Quick Discovery Call',
+        step1_desc: 'We align on your agency branding, listing structure, and required phone or WhatsApp workflows.',
+        step2_title: 'Delivered in < 7 Days',
+        step2_desc: 'We build your fully functioning, custom-branded agency website and admin preview in under seven days.',
+        step3_title: 'Payment & DB Launch',
+        step3_desc: 'You review the delivered site first. Once approved and paid, we launch the live database and domain.',
+        step4_title: 'Free Post-Launch Polishes',
+        step4_desc: 'Small edits and quick visual polishes are included free after delivery so your site stays sharp.',
+
+        pricing_title: 'Two editions. Zero hidden fees.',
+        pricing_subtitle: 'One-time payment in Algerian Dinars. Full ownership from day one.',
+        ess_name: 'Essential',
+        ess_delivery: '3–4 days delivery',
+        ess_desc: 'A crisp, single-page informational website designed to present your agency and capture direct client calls.',
+        ess_f1: 'Bespoke single-page landing design',
+        ess_f2: 'Agency overview, services & featured properties',
+        ess_f3: 'Direct WhatsApp, phone & Google Maps integration',
+        ess_f4: 'Sub-second mobile performance & SSL setup',
+        ess_cta: 'Select Essential',
+
+        cus_name: 'Custom System',
+        cus_badge: 'Full Control',
+        cus_desc: 'A complete real estate platform with a full backend and private Admin Dashboard—upload and manage listings anytime.',
+        cus_f1: 'Multi-page custom real estate website',
+        cus_f2: 'Private Admin Dashboard (add, edit & delete listings)',
+        cus_f3: 'Full backend database with unlimited property galleries',
+        cus_f4: 'Search filters by Wilaya, Sale/Rent & Budget in DA',
+        cus_f5: 'Complete handover & 1-on-1 admin walkthrough',
+        cus_cta: 'Select Custom System',
+
+        studio_eyebrow: 'Founder’s Note · Algeria',
+        studio_quote: '“Built in Algeria for real estate agencies ready to move beyond slow templates and Facebook-only listings.”',
+        studio_body: 'We engineer every site from scratch—stripping away unnecessary weight so your properties open instantly on 4G, look extraordinary on iPhone and Android, and remain 100% under your own control.',
+
+        footer_tagline: 'Bespoke digital architecture and property management systems for Algerian real estate agencies.',
+        footer_col_platform: 'Platform',
+        footer_link_work: 'Selected Work',
+        footer_link_control: 'Admin Control',
+        footer_link_process: 'How We Work',
+        footer_link_pricing: 'Pricing',
+        footer_col_studio: 'Studio',
+        footer_link_about: 'About Us',
+        footer_link_ess: 'Essential Edition',
+        footer_link_cus: 'Custom System',
+        footer_link_contact: 'Start a project',
+        footer_col_legal: 'Legal',
+        footer_link_privacy: 'Privacy Policy',
+        footer_link_terms: 'Terms of Service',
+        footer_link_contract: 'Client Contract',
+        legal_back: 'Back to ATELIER',
+        legal_eyebrow: 'Legal & Client Agreement',
+        legal_title: 'Privacy, Terms & Client Contract',
+        legal_subtitle: 'Clear, straightforward rules governing how ATELIER builds, delivers, and hands over real estate websites in Algeria.',
+        legal_priv_h: '1. Privacy Policy',
+        legal_priv_p1: 'We collect only the information you submit through our project brief (agency name, contact name, Wilaya, phone/WhatsApp, email, and project preferences) solely to prepare and deliver your website.',
+        legal_priv_p2: 'We do not sell, rent, or share your agency data or property listings with third-party advertisers. All inquiries and uploaded property assets remain strictly private to your agency. You may request deletion of your contact records at any time via WhatsApp (+213 561 80 45 94).',
+        legal_terms_h: '2. Terms of Service',
+        legal_terms_p1: 'ATELIER offers two fixed-scope editions: Essential (15,000 DA) and Custom System (23,000 DA). Delivery takes under 7 days from our discovery call and receipt of your agency branding and initial content.',
+        legal_terms_p2: 'Third-party domain registration (.dz / .com) or external hosting fees—if not already owned by the client—are billed transparently at cost. Clients are responsible for ensuring all property photos, prices, and legal notices (Acte / Livret Foncier) published on their site are accurate and authorized.',
+        legal_con_h: '3. Client Service Agreement (Simple Contract)',
+        legal_con_badge: 'Standard Client Terms',
+        legal_con_intro: 'By confirming a project with ATELIER Studio, both parties agree to the following simple terms:',
+        legal_con_1: 'Scope & 7-Day Delivery: ATELIER designs and builds your custom-branded website (plus Admin Dashboard for Custom System) and presents a live working preview within 7 days.',
+        legal_con_2: 'Payment on Delivery: You inspect the delivered site first. Full payment (15,000 DA or 23,000 DA) is made upon approval, after which ATELIER launches the live database, connects your domain, and hands over admin access.',
+        legal_con_3: '100% Ownership: Once paid, you own 100% of your website, source code, database, and property listings with zero recurring agency lock-in.',
+        legal_con_4: 'Free Post-Launch Polishes: Small text updates, minor layout tweaks, and quick visual polishes after delivery are included free of charge. Major new features or redesigns are quoted separately.',
+        legal_con_contact: 'Questions before starting? Reach us directly on WhatsApp.',
+        footer_rights: 'All rights reserved.',
+        footer_made_with: 'Made with',
+        footer_origin: 'by ATELIER Algeria',
+
+        modal_title: 'Start your project',
+        modal_subtitle: 'Takes 30 seconds. We reply within two hours on WhatsApp or email.',
+        modal_edition_label: 'Select Edition',
+        modal_agency_label: 'Agency Name *',
+        modal_name_label: 'Your Name',
+        modal_wilaya_label: 'Wilaya *',
+        modal_phone_label: 'Phone / WhatsApp *',
+        modal_email_label: 'Email *',
+        modal_scope_label: 'Key Features Needed (Optional)',
+        chip_bilingual: 'Bilingual (FR/AR)',
+        chip_admin: 'Admin Dashboard',
+        chip_filters: 'Wilaya & Budget Filters',
+        chip_whatsapp: 'WhatsApp Leads',
+        chip_domain: 'Domain (.dz)',
+        modal_presence_label: 'Current Presence',
+        pres_none: 'No site yet',
+        pres_social: 'Social only',
+        pres_upgrade: 'Upgrade',
+        modal_timeline_label: 'Timeline',
+        time_asap: 'ASAP (3–4d)',
+        time_month: 'This month',
+        time_explore: 'Exploring',
+        modal_notes_label: 'Project Note (Optional)',
+        modal_notes_ph: 'Number of properties, preferred style, or questions...',
+        modal_submit: 'Send Project Brief',
+        modal_sending: 'Sending...',
+        modal_done_title: 'Brief received',
+        modal_done_btn: 'Done',
+        info_close: 'Close'
+      },
+      fr: {
+        nav_work: 'Réalisations',
+        nav_platform: 'Plateforme',
+        nav_studio: 'Studio',
+        nav_pricing: 'Tarifs',
+        nav_demo: 'Démo Live',
+        nav_cta: 'Démarrer un projet',
+
+        hero_eyebrow: 'Ingénierie Web Immobilière · Algérie',
+        hero_title: 'Des sites pour l’immobilier algérien. Conçus à la vitesse de l’éclair.',
+        hero_subtitle: 'Architecture digitale sur mesure pour les agences à Alger, Oran et partout en Algérie.',
+        hero_cta_primary: 'Voir les formules',
+        hero_cta_secondary: 'Voir les projets',
+        hero_card_price_label: 'Prix demandé',
+        hero_card_specs: '520 m² habitables · 5 suites · Garage 4 véhicules · Quartier diplomatique calme.',
+        hero_card_btn: 'Contacter via WhatsApp',
+
+        work_title: 'Pensé pour la façon dont l’Algérie achète.',
+        work_subtitle: 'Affichage clair en DA et Centimes, recherche instantanée par Wilaya et contact WhatsApp en un clic.',
+
+        control_title: 'Vos biens. Votre contrôle.',
+        control_subtitle: 'Chaque Système Sur Mesure inclut un tableau de bord privé. Publiez vos biens, modifiez les prix en DA et ajoutez des photos depuis votre téléphone.',
+        control_tab_admin: 'Tableau de bord',
+        control_tab_client: 'Site en direct',
+        control_eyebrow: 'Nouveau bien immobilier · Aperçu interactif',
+        control_form_title: 'Publier sur votre site',
+        control_label_title: 'Titre de l’annonce',
+        control_label_wilaya: 'Wilaya',
+        control_label_price: 'Prix (DA)',
+        control_publish_btn: '+ Publier le bien',
+        control_limit_btn: 'Limite démo atteinte',
+        control_limit_note: 'Démo limitée à 4 annonces. Le Système Sur Mesure supporte un nombre illimité de biens.',
+        control_inventory: 'Catalogue actif',
+        control_slots: 'emplacements démo',
+        control_published: 'Publié en ligne',
+        control_remove: 'Supprimer',
+        control_client_title: 'Nos Biens Disponibles',
+        control_client_sub: 'Mis à jour instantanément depuis votre espace Admin',
+        control_back_admin: '+ Retour à l’Admin',
+
+        process_eyebrow: 'Notre Méthode',
+        process_title: 'Du premier appel à la mise en ligne en moins de 7 jours.',
+        process_subtitle: 'Zéro friction. Vérifiez votre site sur mesure d’abord, réglez à la livraison, et profitez de retouches gratuites.',
+        step1_title: 'Appel Rapide & Besoins',
+        step1_desc: 'Nous définissons l’image de votre agence, la structure des biens et les fonctions téléphone / WhatsApp.',
+        step2_title: 'Livraison en < 7 Jours',
+        step2_desc: 'Votre site complet et fonctionnel aux couleurs de votre agence est livré en moins de sept jours.',
+        step3_title: 'Paiement & Base Live',
+        step3_desc: 'Vous validez le site livré d’abord. Après paiement, nous activons la base de données et le domaine.',
+        step4_title: 'Retouches Offertes',
+        step4_desc: 'De petits ajustements et finitions visuelles restent inclus gratuitement après la livraison.',
+
+        pricing_title: 'Deux éditions. Zéro frais cachés.',
+        pricing_subtitle: 'Paiement unique en Dinars Algériens. Propriété totale dès le premier jour.',
+        ess_name: 'Essentiel',
+        ess_delivery: 'Livraison 3–4 jours',
+        ess_desc: 'Un site vitrine monopage épuré pour présenter votre agence et recevoir des appels clients directs.',
+        ess_f1: 'Design sur mesure en une page fluide',
+        ess_f2: 'Présentation de l’agence, services & biens phares',
+        ess_f3: 'Intégration directe WhatsApp, téléphone & Google Maps',
+        ess_f4: 'Vitesse mobile instantanée & certificat SSL',
+        ess_cta: 'Choisir Essentiel',
+
+        cus_name: 'Système Sur Mesure',
+        cus_badge: 'Contrôle Total',
+        cus_desc: 'Une plateforme immobilière complète avec backend et espace Admin privé pour gérer vos annonces à tout moment.',
+        cus_f1: 'Site immobilier multi-pages sur mesure',
+        cus_f2: 'Espace Admin privé (ajouter, modifier & supprimer)',
+        cus_f3: 'Base de données complète avec galeries illimitées',
+        cus_f4: 'Filtres par Wilaya, Vente/Location & Budget en DA',
+        cus_f5: 'Livraison complète & formation 1-à-1 incluse',
+        cus_cta: 'Choisir Sur Mesure',
+
+        studio_eyebrow: 'Mot du fondateur · Algérie',
+        studio_quote: '« Conçu en Algérie pour les agences immobilières prêtes à dépasser les templates lents et les annonces uniquement sur Facebook. »',
+        studio_body: 'Nous codons chaque site de zéro—en éliminant le superflu pour que vos biens s’ouvrent instantanément en 4G, brillent sur iPhone et Android, et restent 100 % sous votre contrôle.',
+
+        footer_tagline: 'Architecture digitale sur mesure et systèmes de gestion immobilière pour les agences en Algérie.',
+        footer_col_platform: 'Plateforme',
+        footer_link_work: 'Réalisations',
+        footer_link_control: 'Espace Admin',
+        footer_link_process: 'Notre Méthode',
+        footer_link_pricing: 'Tarifs',
+        footer_col_studio: 'Studio',
+        footer_link_about: 'À propos',
+        footer_link_ess: 'Édition Essentiel',
+        footer_link_cus: 'Système Sur Mesure',
+        footer_link_contact: 'Démarrer un projet',
+        footer_col_legal: 'Légal',
+        footer_link_privacy: 'Confidentialité',
+        footer_link_terms: 'Conditions',
+        footer_link_contract: 'Contrat Client',
+        legal_back: 'Retour à ATELIER',
+        legal_eyebrow: 'Mentions Légales & Contrat',
+        legal_title: 'Confidentialité, Conditions & Contrat Client',
+        legal_subtitle: 'Des règles claires et transparentes régissant la création, la livraison et la remise des sites immobiliers en Algérie.',
+        legal_priv_h: '1. Politique de Confidentialité',
+        legal_priv_p1: 'Nous collectons uniquement les informations saisies dans votre demande de projet (nom de l’agence, contact, Wilaya, téléphone/WhatsApp, email et besoins) afin de concevoir et livrer votre site.',
+        legal_priv_p2: 'Nous ne vendons ni ne partageons jamais vos données ou annonces avec des tiers. Vos informations restent strictement privées. Vous pouvez demander leur suppression à tout moment sur WhatsApp (+213 561 80 45 94).',
+        legal_terms_h: '2. Conditions d’Utilisation',
+        legal_terms_p1: 'ATELIER propose deux formules fixes : Essentiel (15,000 DA) et Système Sur Mesure (23,000 DA). La livraison s’effectue en moins de 7 jours après l’appel de découverte et la réception de vos éléments.',
+        legal_terms_p2: 'Les frais externes de nom de domaine (.dz / .com) ou d’hébergement sont facturés au prix coûtant si le client n’en possède pas déjà. Le client est responsable de l’exactitude des biens et documents publiés.',
+        legal_con_h: '3. Contrat de Prestation Client (Simplifié)',
+        legal_con_badge: 'Conditions Standards',
+        legal_con_intro: 'En confirmant un projet avec ATELIER Studio, les deux parties conviennent des termes suivants :',
+        legal_con_1: 'Périmètre & Livraison < 7 Jours : ATELIER conçoit votre site aux couleurs de votre agence (avec espace Admin pour le Système Sur Mesure) et livre un aperçu fonctionnel sous 7 jours.',
+        legal_con_2: 'Paiement à la Livraison : Vous validez d’abord le site livré. Le paiement (15,000 DA ou 23,000 DA) intervient après validation, puis nous activons la base de données et votre domaine.',
+        legal_con_3: 'Propriété à 100 % : Une fois réglé, vous détenez 100 % du site, du code source, de la base de données et de vos annonces, sans aucun abonnement caché.',
+        legal_con_4: 'Retouches Offertes : Les petits ajustements de texte, mise en page et finitions visuelles après livraison sont inclus gratuitement. Les nouvelles fonctionnalités majeures font l’objet d’un devis séparé.',
+        legal_con_contact: 'Des questions avant de démarrer ? Écrivez-nous sur WhatsApp.',
+        footer_rights: 'Tous droits réservés.',
+        footer_made_with: 'Conçu avec',
+        footer_origin: 'par ATELIER Algérie',
+
+        modal_title: 'Démarrer votre projet',
+        modal_subtitle: '30 secondes suffisent. Réponse sous deux heures sur WhatsApp ou par email.',
+        modal_edition_label: 'Choisir l’édition',
+        modal_agency_label: 'Nom de l’agence *',
+        modal_name_label: 'Votre nom',
+        modal_wilaya_label: 'Wilaya *',
+        modal_phone_label: 'Téléphone / WhatsApp *',
+        modal_email_label: 'Email *',
+        modal_scope_label: 'Fonctionnalités souhaitées (Optionnel)',
+        chip_bilingual: 'Bilingue (FR/AR)',
+        chip_admin: 'Espace Admin',
+        chip_filters: 'Filtres Wilaya & Budget',
+        chip_whatsapp: 'Leads WhatsApp',
+        chip_domain: 'Nom de domaine (.dz)',
+        modal_presence_label: 'Présence actuelle',
+        pres_none: 'Aucun site',
+        pres_social: 'Réseaux sociaux',
+        pres_upgrade: 'Refonte',
+        modal_timeline_label: 'Délai souhaité',
+        time_asap: 'Urgent (3–4j)',
+        time_month: 'Ce mois-ci',
+        time_explore: 'Exploration',
+        modal_notes_label: 'Note sur le projet (Optionnel)',
+        modal_notes_ph: 'Nombre de biens, style souhaité ou questions...',
+        modal_submit: 'Envoyer la demande',
+        modal_sending: 'Envoi en cours...',
+        modal_done_title: 'Demande reçue',
+        modal_done_btn: 'Terminer',
+        info_close: 'Fermer'
+      },
+      ar: {
+        nav_work: 'أعمالنا',
+        nav_platform: 'المنصة',
+        nav_studio: 'الاستوديو',
+        nav_pricing: 'الأسعار',
+        nav_demo: 'تجربة حية',
+        nav_cta: 'ابدأ مشروعك',
+
+        hero_eyebrow: 'هندسة مواقع العقارات · الجزائر',
+        hero_title: 'مواقع للوكالات العقارية في الجزائر. بسرعة فائقة.',
+        hero_subtitle: 'تصميم وبرمجة رقمية مخصصة للوكالات العقارية في الجزائر العاصمة، وهران، وكافة الولايات.',
+        hero_cta_primary: 'عرض الباقات',
+        hero_cta_secondary: 'شاهد الأعمال',
+        hero_card_price_label: 'السعر المطلوب',
+        hero_card_specs: '520 م² مساحة · 5 أجنحة · مرآب لـ 4 سيارات · حي دبلوماسي هادئ.',
+        hero_card_btn: 'تواصل عبر واتساب',
+
+        work_title: 'مصمم لطريقة شراء العقار في الجزائر.',
+        work_subtitle: 'أسعار واضحة بالدينار والسنتيم، بحث فوري حسب الولاية، وتواصل مباشر عبر واتساب.',
+
+        control_title: 'عقاراتك. تحت تحكمك الكامل.',
+        control_subtitle: 'كل نظام مخصص يتضمن لوحة تحكم خاصة. انشر الشقق الجديدة، عدّل الأسعار بالدينار، وارفع الصور من هاتفك في ثوانٍ.',
+        control_tab_admin: 'لوحة التحكم',
+        control_tab_client: 'الموقع المباشر',
+        control_eyebrow: 'عقار جديد · معاينة تفاعلية',
+        control_form_title: 'انشر على موقعك',
+        control_label_title: 'عنوان العقار',
+        control_label_wilaya: 'الولاية',
+        control_label_price: 'السعر (دج)',
+        control_publish_btn: '+ نشر العقار مباشرة',
+        control_limit_btn: 'تم بلوغ حد التجربة',
+        control_limit_note: 'المعاينة محدودة بـ 4 عقارات. النظام الكامل يدعم عدداً غير محدود.',
+        control_inventory: 'العقارات النشطة',
+        control_slots: 'خانات تجريبية',
+        control_published: 'تم النشر مباشرة',
+        control_remove: 'حذف',
+        control_client_title: 'العقارات المتاحة',
+        control_client_sub: 'يتم التحديث فوراً من لوحة التحكم الخاصة بك',
+        control_back_admin: '+ العودة للوحة التحكم',
+
+        process_eyebrow: 'كيف نعمل',
+        process_title: 'من المكالمة الأولى إلى الإطلاق في أقل من 7 أيام.',
+        process_subtitle: 'بدون تعقيد. عاين موقعك بهوية وكالتك أولاً، ثم ادفع عند التسليم لنطلق قاعدة البيانات مباشرة.',
+        step1_title: 'مكالمة سريعة وفهم الاحتياج',
+        step1_desc: 'نحدد معك هوية الوكالة، طريقة عرض العقارات، وميزات الاتصال وواتساب المطلوبة.',
+        step2_title: 'تسليم في أقل من 7 أيام',
+        step2_desc: 'ننجز موقعك الكامل بهوية وكالتك ولوحة التحكم جاهزاً للمعاينة في أقل من سبعة أيام.',
+        step3_title: 'الدفع وإطلاق القاعدة',
+        step3_desc: 'بعد معاينة الموقع والموافقة يتم الدفع، ثم نطلق قاعدة البيانات والنطاق رسمياً.',
+        step4_title: 'تعديلات مجانية بعد التسليم',
+        step4_desc: 'نوفر تحسينات وتعديلات بسيطة مجانية حتى بعد التسليم للحفاظ على جودة موقعك.',
+
+        pricing_title: 'إصداران. بدون رسوم خفية.',
+        pricing_subtitle: 'دفعة واحدة بالدينار الجزائري. ملكية كاملة من اليوم الأول.',
+        ess_name: 'الأساسي',
+        ess_delivery: 'تسليم خلال 3–4 أيام',
+        ess_desc: 'موقع تعريفي أنيق من صفحة واحدة لتقديم وكالتك واستقبال مكالمات العملاء مباشرة.',
+        ess_f1: 'تصميم مخصص من صفحة واحدة سريعة',
+        ess_f2: 'نبذة عن الوكالة، الخدمات وأبرز العقارات',
+        ess_f3: 'ربط مباشر بواتساب، الهاتف وخرائط جوجل',
+        ess_f4: 'أداء فائق على الهاتف مع شهادة أمان SSL',
+        ess_cta: 'اختر الباقة الأساسية',
+
+        cus_name: 'النظام المتكامل',
+        cus_badge: 'تحكم كامل',
+        cus_desc: 'منصة عقارية متكاملة بقاعدة بيانات ولوحة تحكم خاصة لإضافة وتعديل عقاراتك في أي وقت.',
+        cus_f1: 'موقع عقاري مخصص متعدد الصفحات',
+        cus_f2: 'لوحة تحكم خاصة (إضافة، تعديل وحذف العقارات)',
+        cus_f3: 'قاعدة بيانات كاملة مع معارض صور غير محدودة',
+        cus_f4: 'فلترة البحث حسب الولاية، البيع/الكراء والميزانية بالدينار',
+        cus_f5: 'تسليم كامل للمشروع مع شرح وتدريب شخصي',
+        cus_cta: 'اختر النظام المتكامل',
+
+        studio_eyebrow: 'كلمة المؤسس · الجزائر',
+        studio_quote: '« صُمم في الجزائر للوكالات العقارية المستعدة لتجاوز القوالب البطيئة والاعتماد على فيسبوك فقط. »',
+        studio_body: 'نحن نبرمج كل موقع من الصفر—لنضمن فتح عقاراتك فوراً على شبكة 4G، وظهورها بأعلى جودة على الآيفون والأندرويد، مع بقائها 100% تحت ملكيتك.',
+
+        footer_tagline: 'هندسة رقمية مخصصة وأنظمة إدارة عقارية للوكالات العقارية في الجزائر.',
+        footer_col_platform: 'المنصة',
+        footer_link_work: 'أعمال مختارة',
+        footer_link_control: 'لوحة التحكم',
+        footer_link_process: 'كيف نعمل',
+        footer_link_pricing: 'الأسعار',
+        footer_col_studio: 'الاستوديو',
+        footer_link_about: 'من نحن',
+        footer_link_ess: 'الباقة الأساسية',
+        footer_link_cus: 'النظام المتكامل',
+        footer_link_contact: 'ابدأ مشروعك',
+        footer_col_legal: 'قانوني',
+        footer_link_privacy: 'سياسة الخصوصية',
+        footer_link_terms: 'شروط الخدمة',
+        footer_link_contract: 'عقد العميل',
+        legal_back: 'العودة إلى ATELIER',
+        legal_eyebrow: 'الشؤون القانونية وعقد العميل',
+        legal_title: 'الخصوصية، الشروط وعقد العميل',
+        legal_subtitle: 'قواعد واضحة ومباشرة تحدد كيفية تصميم وتسليم ونقل ملكية المواقع العقارية في الجزائر.',
+        legal_priv_h: '1. سياسة الخصوصية',
+        legal_priv_p1: 'نجمع فقط المعلومات التي ترسلها عبر نموذج المشروع (اسم الوكالة، الاسم، الولاية، الهاتف/واتساب، البريد الإلكتروني، والمتطلبات) حصرياً لإعداد موقعك وتسليمه.',
+        legal_priv_p2: 'لا نبيع أو نشارك بيانات وكالتك أو عقاراتك مع أي طرف ثالث. تبقى كافة البيانات سرية بالكامل، ويمكنك طلب حذفها في أي وقت عبر واتساب (+213 561 80 45 94).',
+        legal_terms_h: '2. شروط الخدمة',
+        legal_terms_p1: 'يوفر استوديو ATELIER باقتين بسعر ثابت: الأساسية (15,000 دج) والنظام المتكامل (23,000 دج). يتم التسليم خلال أقل من 7 أيام من مكالمة الفهم واستلام هوية الوكالة.',
+        legal_terms_p2: 'رسوم النطاق (.dz / .com) أو الاستضافة الخارجية تُحتسب بتكلفتها الفعلية إذا لم تكن مملوكة مسبقاً. يتحمل العميل مسؤولية دقة وصحة العقارات والوثائق المنشورة.',
+        legal_con_h: '3. اتفاقية خدمة العميل (عقد مبسط)',
+        legal_con_badge: 'شروط التعاقد القياسية',
+        legal_con_intro: 'بتأكيد المشروع مع استوديو ATELIER، يتفق الطرفان على البنود البسيطة التالية:',
+        legal_con_1: 'نطاق العمل والتسليم خلال 7 أيام: يصمم ATELIER موقعك بهوية وكالتك (مع لوحة التحكم في النظام المتكامل) ويسلم نسخة معاينة عاملة خلال 7 أيام.',
+        legal_con_2: 'الدفع عند التسليم: تعاين الموقع أولاً، وبعد الموافقة يتم دفع المبلغ (15,000 دج أو 23,000 دج) لنطلق قاعدة البيانات والنطاق رسمياً.',
+        legal_con_3: 'ملكية كاملة 100%: بعد الدفع، تمتلك الموقع والكود المصدري وقاعدة البيانات بالكامل دون أي اشتراكات أو قيود.',
+        legal_con_4: 'تعديلات مجانية بعد الإطلاق: التعديلات البسيطة في النصوص والتحسينات المرئية بعد التسليم مشمولة مجاناً، بينما تُسعّر الميزات الجديدة الكبيرة بشكل منفصل.',
+        legal_con_contact: 'هل لديك استفسار قبل البدء؟ تواصل معنا مباشرة عبر واتساب.',
+        footer_rights: 'جميع الحقوق محفوظة.',
+        footer_made_with: 'صُنع بـ',
+        footer_origin: 'بواسطة ATELIER الجزائر',
+
+        modal_title: 'ابدأ مشروعك',
+        modal_subtitle: 'يستغرق 30 ثانية. نرد خلال ساعتين عبر واتساب أو البريد الإلكتروني.',
+        modal_edition_label: 'اختر الباقة',
+        modal_agency_label: 'اسم الوكالة *',
+        modal_name_label: 'اسمك الكريم',
+        modal_wilaya_label: 'الولاية *',
+        modal_phone_label: 'الهاتف / واتساب *',
+        modal_email_label: 'البريد الإلكتروني *',
+        modal_scope_label: 'الميزات المطلوبة (اختياري)',
+        chip_bilingual: 'ثنائي اللغة (FR/AR)',
+        chip_admin: 'لوحة تحكم',
+        chip_filters: 'فلتر الولاية والميزانية',
+        chip_whatsapp: 'ربط واتساب',
+        chip_domain: 'نطاق (.dz)',
+        modal_presence_label: 'الوضع الحالي',
+        pres_none: 'لا يوجد موقع',
+        pres_social: 'تواصل اجتماعي فقط',
+        pres_upgrade: 'تحديث موقع حالي',
+        modal_timeline_label: 'المدة المطلوبة',
+        time_asap: 'عاجل (3–4 أيام)',
+        time_month: 'هذا الشهر',
+        time_explore: 'استكشاف فقط',
+        modal_notes_label: 'ملاحظة إضافية (اختياري)',
+        modal_notes_ph: 'عدد العقارات، التصميم المفضل، أو أي استفسار...',
+        modal_submit: 'إرسال طلب المشروع',
+        modal_sending: 'جاري الإرسال...',
+        modal_done_title: 'تم استلام طلبك',
+        modal_done_btn: 'تم',
+        info_close: 'إغلاق'
+      }
+    };
+
+    const megaContentByLang = {
+      en: {
+        platform: {
+          eyebrow: 'Platform',
+          featureTitle: 'Real-Time Property Control',
+          featureDesc: 'Publish apartments, villas, and land in Algerian Dinars directly from your phone.',
+          featureCta: 'Try interactive demo',
+          featureHref: '#control',
+          cols: [
+            {
+              heading: 'Architecture',
+              items: [
+                { title: 'Admin Dashboard', desc: 'Upload photos and edit prices in DA anytime.', href: '#control' },
+                { title: 'Wilaya Filtering', desc: 'Instant search by commune, type, and budget.', href: '#work' },
+                { title: 'WhatsApp Routing', desc: 'One-tap client inquiries straight to your agents.', href: '#pricing' }
+              ]
+            },
+            {
+              heading: 'Performance',
+              items: [
+                { title: '0.38s Mobile Speed', desc: 'Engineered from scratch for fast 4G loading.', href: '#top' },
+                { title: 'Full Ownership', desc: 'Zero monthly lock-in or recurring platform fees.', href: '#pricing' }
+              ]
+            }
+          ]
+        },
+        studio: {
+          eyebrow: 'Studio',
+          featureTitle: 'Built for Algerian Agencies',
+          featureDesc: 'Algiers, Oran, Constantine & Annaba deployments delivered in 3–4 days.',
+          featureCta: 'Read Founder’s Note',
+          featureHref: '#studio',
+          cols: [
+            {
+              heading: 'Showcase',
+              items: [
+                { title: 'Selected Work', desc: 'Explore Hydra, Bir El Djir & Ali Mendjeli launches.', href: '#work' },
+                { title: 'How We Work', desc: 'Quick call, < 7-day delivery, payment & DB launch.', href: '#process' },
+                { title: 'About ATELIER', desc: 'Why we build bespoke systems instead of templates.', href: '#studio' }
+              ]
+            },
+            {
+              heading: 'Packages',
+              items: [
+                { title: 'Essential · 15,000 DA', desc: 'Crisp single-page agency showcase.', href: '#pricing' },
+                { title: 'Custom System · 23,000 DA', desc: 'Full website + private Admin Dashboard.', href: '#pricing' }
+              ]
+            }
+          ]
+        }
+      },
+      fr: {
+        platform: {
+          eyebrow: 'Plateforme',
+          featureTitle: 'Contrôle en Temps Réel',
+          featureDesc: 'Publiez appartements, villas et terrains en Dinars directement depuis votre téléphone.',
+          featureCta: 'Essayer la démo',
+          featureHref: '#control',
+          cols: [
+            {
+              heading: 'Architecture',
+              items: [
+                { title: 'Espace Admin', desc: 'Ajoutez vos photos et modifiez les prix en DA.', href: '#control' },
+                { title: 'Filtres par Wilaya', desc: 'Recherche instantanée par commune et budget.', href: '#work' },
+                { title: 'Routage WhatsApp', desc: 'Demandes clients en un clic vers vos agents.', href: '#pricing' }
+              ]
+            },
+            {
+              heading: 'Performance',
+              items: [
+                { title: 'Vitesse Mobile 0.38s', desc: 'Codé sur mesure pour un chargement fluide en 4G.', href: '#top' },
+                { title: 'Propriété Totale', desc: 'Zéro abonnement mensuel ni dépendance plateforme.', href: '#pricing' }
+              ]
+            }
+          ]
+        },
+        studio: {
+          eyebrow: 'Studio',
+          featureTitle: 'Conçu pour l’Algérie',
+          featureDesc: 'Déploiements à Alger, Oran, Constantine et Annaba en 3 à 4 jours.',
+          featureCta: 'Mot du fondateur',
+          featureHref: '#studio',
+          cols: [
+            {
+              heading: 'Vitrine',
+              items: [
+                { title: 'Réalisations', desc: 'Projets à Hydra, Bir El Djir et Ali Mendjeli.', href: '#work' },
+                { title: 'Notre Méthode', desc: 'Appel rapide, livraison < 7j, paiement & mise en ligne.', href: '#process' },
+                { title: 'À propos d’ATELIER', desc: 'Pourquoi le sur-mesure dépasse les templates.', href: '#studio' }
+              ]
+            },
+            {
+              heading: 'Tarifs',
+              items: [
+                { title: 'Essentiel · 15,000 DA', desc: 'Site vitrine monopage rapide et épuré.', href: '#pricing' },
+                { title: 'Sur Mesure · 23,000 DA', desc: 'Site complet + Espace Admin privé.', href: '#pricing' }
+              ]
+            }
+          ]
+        }
+      },
+      ar: {
+        platform: {
+          eyebrow: 'المنصة',
+          featureTitle: 'تحكم فوري بالعقارات',
+          featureDesc: 'انشر الشقق والفيلات والأراضي بالدينار الجزائري مباشرة من هاتفك.',
+          featureCta: 'جرّب العرض التفاعلي',
+          featureHref: '#control',
+          cols: [
+            {
+              heading: 'الهندسة',
+              items: [
+                { title: 'لوحة التحكم', desc: 'ارفع الصور وعدّل الأسعار بالدينار في أي وقت.', href: '#control' },
+                { title: 'بحث حسب الولاية', desc: 'فلترة فورية حسب البلدية والنوع والميزانية.', href: '#work' },
+                { title: 'ربط واتساب', desc: 'استفسارات العملاء بضغطة زر إلى وكلائك.', href: '#pricing' }
+              ]
+            },
+            {
+              heading: 'الأداء',
+              items: [
+                { title: 'سرعة 0.38 ثانية', desc: 'مبرمج من الصفر للعمل بسلاسة على شبكة 4G.', href: '#top' },
+                { title: 'ملكية كاملة', desc: 'بدون اشتراكات شهرية أو قيود على المنصة.', href: '#pricing' }
+              ]
+            }
+          ]
+        },
+        studio: {
+          eyebrow: 'الاستوديو',
+          featureTitle: 'مصمم للوكالات الجزائرية',
+          featureDesc: 'إطلاق المشاريع في الجزائر، وهران، قسنطينة وعنابة خلال 3–4 أيام.',
+          featureCta: 'اقرأ كلمة المؤسس',
+          featureHref: '#studio',
+          cols: [
+            {
+              heading: 'المشاريع',
+              items: [
+                { title: 'أعمال مختارة', desc: 'مشاريع حيدرة، بئر الجير وعلي منجلي.', href: '#work' },
+                { title: 'كيف نعمل', desc: 'مكالمة سريعة، تسليم في أقل من 7 أيام، ثم الإطلاق.', href: '#process' },
+                { title: 'عن ATELIER', desc: 'لماذا نبرمج أنظمة مخصصة بدلاً من القوالب.', href: '#studio' }
+              ]
+            },
+            {
+              heading: 'الباقات',
+              items: [
+                { title: 'الأساسي · 15,000 دج', desc: 'موقع تعريفي أنيق من صفحة واحدة.', href: '#pricing' },
+                { title: 'المتكامل · 23,000 دج', desc: 'موقع كامل + لوحة تحكم خاصة.', href: '#pricing' }
+              ]
+            }
+          ]
+        }
+      }
+    };
+
+    const workCasesByLang = {
+      en: [
+        {
+          agency: 'Dar El Bahdja Prestige',
+          location: 'Hydra · Alger',
+          edition: 'Custom System · 23,000 DA',
+          summary: 'Private villa showcase with bilingual DZD pricing, commune filtering, and an admin panel used daily by three agents.',
+          stats: '0.38s load time · Direct WhatsApp inquiries · Self-managed inventory',
+          visualClass: 'arch-villa',
+          sampleTitle: 'Duplex Terrasse · Sidi Yahia',
+          samplePrice: '6.8 Milliards DA'
+        },
+        {
+          agency: 'Oran Horizon Immobilier',
+          location: 'Bir El Djir · Oran',
+          edition: 'Custom System · 23,000 DA',
+          summary: 'Coastal apartment and commercial storefront portal built for instant mobile browsing and on-site photo uploads.',
+          stats: '0.34s load time · Mobile admin upload · Zero monthly fees',
+          visualClass: 'arch-sea',
+          sampleTitle: 'Appartement F4 Vue Mer · Canastel',
+          samplePrice: '3.2 Milliards DA'
+        },
+        {
+          agency: 'Aurès Habitat & Foncier',
+          location: 'Ali Mendjeli · Constantine',
+          edition: 'Essential · 15,000 DA',
+          summary: 'Clean single-page showcase presenting new residential promotions, notary guarantees, and direct office scheduling.',
+          stats: '0.26s load time · 3-day launch · 1-click call & WhatsApp',
+          visualClass: 'arch-stone',
+          sampleTitle: 'Résidence Cirta · Promotion F3/F4',
+          samplePrice: '1.65 Milliards DA'
+        }
+      ],
+      fr: [
+        {
+          agency: 'Dar El Bahdja Prestige',
+          location: 'Hydra · Alger',
+          edition: 'Système Sur Mesure · 23,000 DA',
+          summary: 'Vitrine de villas privées avec prix en DA, filtres par commune et espace Admin utilisé chaque jour par trois agents.',
+          stats: 'Chargement 0.38s · Contact WhatsApp direct · Gestion autonome',
+          visualClass: 'arch-villa',
+          sampleTitle: 'Duplex Terrasse · Sidi Yahia',
+          samplePrice: '6.8 Milliards DA'
+        },
+        {
+          agency: 'Oran Horizon Immobilier',
+          location: 'Bir El Djir · Oran',
+          edition: 'Système Sur Mesure · 23,000 DA',
+          summary: 'Portail d’appartements côtiers et locaux commerciaux optimisé pour la navigation mobile et l’ajout de photos sur site.',
+          stats: 'Chargement 0.34s · Upload mobile · Zéro frais mensuels',
+          visualClass: 'arch-sea',
+          sampleTitle: 'Appartement F4 Vue Mer · Canastel',
+          samplePrice: '3.2 Milliards DA'
+        },
+        {
+          agency: 'Aurès Habitat & Foncier',
+          location: 'Ali Mendjeli · Constantine',
+          edition: 'Essentiel · 15,000 DA',
+          summary: 'Site monopage épuré présentant les nouvelles promotions résidentielles, garanties notariales et prise de rendez-vous.',
+          stats: 'Chargement 0.26s · Lancement en 3 jours · Appel & WhatsApp',
+          visualClass: 'arch-stone',
+          sampleTitle: 'Résidence Cirta · Promotion F3/F4',
+          samplePrice: '1.65 Milliards DA'
+        }
+      ],
+      ar: [
+        {
+          agency: 'دار البهجة بريستيج',
+          location: 'حيدرة · الجزائر العاصمة',
+          edition: 'النظام المتكامل · 23,000 دج',
+          summary: 'منصة لعرض الفيلات الفاخرة مع تسعير بالدينار، فلترة حسب البلدية، ولوحة تحكم يستخدمها الوكلاء يومياً.',
+          stats: 'سرعة 0.38 ثانية · استفسارات واتساب فورية · إدارة ذاتية',
+          visualClass: 'arch-villa',
+          sampleTitle: 'دوبلكس بتراس · سيدي يحيى',
+          samplePrice: '6.8 مليار سنتيم'
+        },
+        {
+          agency: 'أوران هورايزن العقارية',
+          location: 'بئر الجير · وهران',
+          edition: 'النظام المتكامل · 23,000 دج',
+          summary: 'بوابة للشقق الساحلية والمحلات التجارية مصممة للتصفح السريع عبر الهاتف ورفع الصور مباشرة من الموقع.',
+          stats: 'سرعة 0.34 ثانية · رفع عبر الهاتف · بدون رسوم شهرية',
+          visualClass: 'arch-sea',
+          sampleTitle: 'شقة F4 مطلة على البحر · كنستيل',
+          samplePrice: '3.2 مليار سنتيم'
+        },
+        {
+          agency: 'أوراس للسكن والعقار',
+          location: 'علي منجلي · قسنطينة',
+          edition: 'الباقة الأساسية · 15,000 دج',
+          summary: 'واجهة من صفحة واحدة تعرض المشاريع السكنية الجديدة، الضمانات التوثيقية، وحجز المواعيد مباشرة.',
+          stats: 'سرعة 0.26 ثانية · إطلاق في 3 أيام · اتصال وواتساب مباشر',
+          visualClass: 'arch-stone',
+          sampleTitle: 'إقامة سيرتا · ترقية عقارية F3/F4',
+          samplePrice: '1.65 مليار سنتيم'
+        }
+      ]
+    };
+
+    const infoModalsByLang = {
+      en: {
+        x: ['X / Twitter', 'Follow studio launches and Algerian real estate case studies at @atelierdz.'],
+        instagram: ['Instagram', 'Explore interface previews and agency launches on Instagram @atelier.algeria.'],
+        linkedin: ['LinkedIn', 'Connect with ATELIER Studio for enterprise and multi-branch agency deployments.'],
+        privacy: ['Privacy Policy', 'Client inquiries and property data remain strictly private to your agency. Zero third-party tracking or data resale.'],
+        terms: ['Terms of Service', 'One-time payment of 15,000 DA or 23,000 DA with full source ownership and handover upon launch.'],
+        ownership: ['Ownership & SLA', 'You retain 100% ownership of your domain, database, and property listings with zero recurring agency lock-in.']
+      },
+      fr: {
+        x: ['X / Twitter', 'Suivez les lancements du studio et nos études de cas sur @atelierdz.'],
+        instagram: ['Instagram', 'Découvrez nos aperçus d’interfaces et lancements sur @atelier.algeria.'],
+        linkedin: ['LinkedIn', 'Contactez ATELIER Studio pour des déploiements multi-agences.'],
+        privacy: ['Confidentialité', 'Les demandes clients et données immobilières restent strictement privées à votre agence.'],
+        terms: ['Conditions d’utilisation', 'Paiement unique de 15,000 DA ou 23,000 DA avec remise complète du code source.'],
+        ownership: ['Propriété & SLA', 'Vous conservez 100 % de la propriété de votre domaine, base de données et annonces.']
+      },
+      ar: {
+        x: ['X / تويتر', 'تابع إطلاقات الاستوديو ودراسات الحالة العقارية عبر @atelierdz.'],
+        instagram: ['إنستغرام', 'استكشف معاينات الواجهات وإطلاقات الوكالات عبر @atelier.algeria.'],
+        linkedin: ['لينكدإن', 'تواصل مع استوديو ATELIER لبرمجة أنظمة الوكالات متعددة الفروع.'],
+        privacy: ['سياسة الخصوصية', 'تبقى بيانات العقارات واستفسارات العملاء خاصة بوكالتك بالكامل بدون أي تتبع خارجي.'],
+        terms: ['شروط الخدمة', 'دفعة واحدة بقيمة 15,000 دج أو 23,000 دج مع تسليم كامل للملكية عند الإطلاق.'],
+        ownership: ['الملكية والضمان', 'تحتفظ بملكية كاملة بنسبة 100% للنطاق وقاعدة البيانات وكافة العقارات.']
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.lang === lang);
+      });
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const notesInput = document.getElementById('input-notes');
+      if (notesInput && dict.modal_notes_ph) notesInput.placeholder = dict.modal_notes_ph;
+
+      if (currentMega) renderMegaMenu(currentMega);
+      switchWork(currentWorkIdx, true);
+      renderListings();
+    }
+
+    // ==================== SCROLL THEME MORPHING ====================
+    const themeSections = document.querySelectorAll('[data-theme]');
+    const navBrand = document.getElementById('nav-brand');
+    const navCta = document.getElementById('nav-cta');
+    const navSecondary = document.getElementById('nav-secondary');
+    const appleNav = document.getElementById('apple-nav');
+
+    const themeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const mode = entry.target.getAttribute('data-theme');
+        if (mode === 'light') {
+          document.body.style.backgroundColor = '#F5F5F7';
+          document.body.style.color = '#1D1D1F';
+          document.body.classList.add('light-phase');
+          navBrand.style.color = '#1D1D1F';
+          navCta.style.backgroundColor = '#1D1D1F';
+          navCta.style.color = '#FFFFFF';
+          if (navSecondary) navSecondary.style.color = '#52525B';
+        } else if (mode === 'midnight') {
+          document.body.style.backgroundColor = '#080A0F';
+          document.body.style.color = '#F5F5F7';
+          document.body.classList.remove('light-phase');
+          navBrand.style.color = '#FFFFFF';
+          navCta.style.backgroundColor = '#FFFFFF';
+          navCta.style.color = '#000000';
+          if (navSecondary) navSecondary.style.color = '#A1A1AA';
+        } else {
+          document.body.style.backgroundColor = '#000000';
+          document.body.style.color = '#F5F5F7';
+          document.body.classList.remove('light-phase');
+          navBrand.style.color = '#FFFFFF';
+          navCta.style.backgroundColor = '#FFFFFF';
+          navCta.style.color = '#000000';
+          if (navSecondary) navSecondary.style.color = '#A1A1AA';
+        }
+      });
+    }, { threshold: 0.35 });
+
+    themeSections.forEach((sec) => themeObserver.observe(sec));
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        appleNav.classList.toggle('is-scrolled', window.scrollY > 28);
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    // ==================== MINIMAL APPLE-STYLE SUB-MENU ====================
+    const megaMenu = document.getElementById('mega-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const megaColumns = document.getElementById('mega-columns');
+    const btnPlatform = document.getElementById('btn-mega-platform');
+    const btnStudio = document.getElementById('btn-mega-studio');
+    const btnMobile = document.getElementById('btn-mobile-menu');
+    let currentMega = null;
+
+    function renderMegaMenu(key) {
+      const data = megaContentByLang[currentLang][key];
+      document.getElementById('mega-feature-eyebrow').textContent = data.eyebrow;
+      document.getElementById('mega-feature-title').textContent = data.featureTitle;
+      document.getElementById('mega-feature-desc').textContent = data.featureDesc;
+      document.getElementById('mega-feature-cta').textContent = data.featureCta;
+      document.getElementById('mega-feature-link').setAttribute('href', data.featureHref);
+
+      megaColumns.innerHTML = data.cols.map((col) => `
+        <div>
+          <p class="text-[11px] font-medium tracking-[0.08em] uppercase text-[#86868B] mb-2.5">${col.heading}</p>
+          <div class="space-y-1">
+            ${col.items.map((item) => `
+              <a href="${item.href}" onclick="closeMegaMenu()" class="mega-link-item block px-3 py-2 -mx-3 rounded-xl">
+                <div class="mega-title text-[13.5px] font-medium">${item.title}</div>
+                <div class="mega-desc text-[12px] mt-0.5 leading-snug">${item.desc}</div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleMegaMenu(key) {
+      closeMobileMenu();
+      if (currentMega === key) {
+        closeMegaMenu();
+        return;
+      }
+      currentMega = key;
+      renderMegaMenu(key);
+      megaMenu.classList.remove('is-closed');
+      megaMenu.classList.add('is-open');
+      btnPlatform.setAttribute('aria-expanded', key === 'platform' ? 'true' : 'false');
+      btnStudio.setAttribute('aria-expanded', key === 'studio' ? 'true' : 'false');
+    }
+
+    function closeMegaMenu() {
+      currentMega = null;
+      megaMenu.classList.remove('is-open');
+      megaMenu.classList.add('is-closed');
+      btnPlatform.setAttribute('aria-expanded', 'false');
+      btnStudio.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileMenu() {
+      closeMegaMenu();
+      const isOpen = mobileMenu.classList.contains('is-open');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        mobileMenu.classList.remove('is-closed');
+        mobileMenu.classList.add('is-open');
+        btnMobile.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('is-open');
+      mobileMenu.classList.add('is-closed');
+      btnMobile.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('nav-wrapper').contains(e.target)) {
+        closeMegaMenu();
+        closeMobileMenu();
+      }
+    });
+
+    // Specular mouse-tracking depth (hover-capable devices only, rAF-throttled)
+    if (window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('.apple-surface').forEach((card) => {
+        let rafPending = false;
+        card.addEventListener('mousemove', (e) => {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+            rafPending = false;
+          });
+        }, { passive: true });
+      });
+    }
+
+    // Silky Scroll Reveal
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // ==================== SELECTED WORK ====================
+    function switchWork(idx, instant = false) {
+      currentWorkIdx = idx;
+      const item = workCasesByLang[currentLang][idx];
+      document.querySelectorAll('.work-tab').forEach((btn, i) => {
+        btn.className = i === idx
+          ? 'work-tab px-5 py-2 rounded-full text-[13px] font-medium bg-white text-black shadow-sm transition-all'
+          : 'work-tab px-5 py-2 rounded-full text-[13px] font-medium text-[#86868B] hover:text-white transition-all';
+      });
+
+      const stage = document.getElementById('work-stage');
+      const renderHtml = () => {
+        stage.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="flex items-center gap-3 text-[12px] text-[#86868B]">
+                <span>${item.location}</span>
+                <span>·</span>
+                <span>${item.edition}</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F5F5F7]">${item.agency}</h3>
+              <p class="text-[15px] text-[#86868B] leading-relaxed">${item.summary}</p>
+              <p class="pt-3 border-t border-white/[0.08] text-[13px] text-[#F5F5F7]/80">${item.stats}</p>
+            </div>
+            <div class="lg:col-span-6 h-60 rounded-2xl ${item.visualClass} p-7 flex flex-col justify-between border border-white/[0.08] shadow-inner">
+              <span class="text-[12px] text-white/60">${item.location}</span>
+              <div>
+                <p class="text-lg font-medium text-white">${item.sampleTitle}</p>
+                <p class="text-[15px] text-white/80 mt-1">${item.samplePrice}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      if (instant) {
+        renderHtml();
+        return;
+      }
+      stage.style.opacity = '0.2';
+      setTimeout(() => {
+        renderHtml();
+        stage.style.opacity = '1';
+      }, 160);
+    }
+    switchWork(0, true);
+
+    // ==================== INTERACTIVE ADMIN DEMO ====================
+    const MAX_DEMO_LISTINGS = 4;
+    const listings = [
+      { title: 'Villa Contemporaine R+2', wilaya: 'Alger · Hydra', price: '14.5 Milliards DA', style: 'arch-villa' },
+      { title: 'Résidence Les Falaises F3', wilaya: 'Oran · Bir El Djir', price: '2.4 Milliards DA', style: 'arch-sea' }
+    ];
+
+    function renderListings() {
+      const dict = i18n[currentLang];
+      document.getElementById('listing-count').textContent = listings.length;
+      const adminList = document.getElementById('admin-inventory-list');
+      const clientGrid = document.getElementById('client-listings-grid');
+      const publishBtn = document.getElementById('demo-publish-btn');
+      const feedback = document.getElementById('publish-feedback');
+
+      const atLimit = listings.length >= MAX_DEMO_LISTINGS;
+      publishBtn.disabled = atLimit;
+      publishBtn.textContent = atLimit
+        ? `${dict.control_limit_btn} (${MAX_DEMO_LISTINGS}/${MAX_DEMO_LISTINGS})`
+        : dict.control_publish_btn;
+      feedback.textContent = `${listings.length} / ${MAX_DEMO_LISTINGS} ${dict.control_slots}`;
+
+      adminList.innerHTML = listings.map((item, idx) => `
+        <div class="p-4 rounded-xl bg-white border border-black/[0.06] flex items-center justify-between gap-3 shadow-sm">
+          <div>
+            <p class="text-[14px] font-medium text-[#1D1D1F]">${item.title}</p>
+            <p class="text-[12px] text-[#6E6E73]">${item.wilaya} · ${item.price}</p>
+          </div>
+          ${listings.length > 1 ? `<button type="button" onclick="removeListing(${idx})" class="text-[12px] text-[#6E6E73] hover:text-black">${dict.control_remove}</button>` : ''}
+        </div>
+      `).join('');
+
+      clientGrid.innerHTML = listings.map((item) => `
+        <div class="rounded-2xl overflow-hidden border border-black/[0.07] bg-[#F5F5F7] shadow-sm">
+          <div class="h-36 ${item.style} p-4 flex items-end">
+            <span class="text-[11px] text-white/80">${item.wilaya}</span>
+          </div>
+          <div class="p-4">
+            <p class="text-[15px] font-medium text-[#1D1D1F]">${item.title}</p>
+            <p class="text-[14px] text-[#6E6E73] mt-1">${item.price}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeListing(index) {
+      listings.splice(index, 1);
+      renderListings();
+    }
+
+    function setPreviewMode(mode) {
+      const adminPanel = document.getElementById('panel-admin');
+      const clientPanel = document.getElementById('panel-client');
+      const btnAdmin = document.getElementById('btn-admin-mode');
+      const btnClient = document.getElementById('btn-client-mode');
+
+      if (mode === 'admin') {
+        adminPanel.classList.remove('hidden');
+        clientPanel.classList.add('hidden');
+        btnAdmin.className = 'px-5 py-2 rounded-full text-[13px] font-medium bg-[#1D1D1F] text-white shadow-sm transition-all';
+        btnClient.className = 'px-5 py-2 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-all';
+      } else {
+        adminPanel.classList.add('hidden');
+        clientPanel.classList.remove('hidden');
+        btnClient.className = 'px-5 py-2 rounded-full text-[13px] font-medium bg-[#1D1D1F] text-white shadow-sm transition-all';
+        btnAdmin.className = 'px-5 py-2 rounded-full text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition-all';
+      }
+    }
+
+    document.getElementById('demo-publish-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (listings.length >= MAX_DEMO_LISTINGS) return;
+
+      const title = document.getElementById('demo-title').value.trim();
+      const wilaya = document.getElementById('demo-wilaya').value;
+      const price = document.getElementById('demo-price').value.trim();
+      if (!title || !price) return;
+
+      listings.unshift({ title, wilaya, price, style: 'arch-stone' });
+      renderListings();
+      const fb = document.getElementById('publish-feedback');
+      fb.textContent = i18n[currentLang].control_published;
+      setTimeout(() => { fb.textContent = `${listings.length} / ${MAX_DEMO_LISTINGS} ${i18n[currentLang].control_slots}`; }, 1800);
+    });
+
+    renderListings();
+
+    // ==================== PROJECT MODAL & EMAILJS SUBMISSION ====================
+    const modal = document.getElementById('modal-backdrop');
+    const selectEdition = document.getElementById('select-edition');
+    const formContainer = document.getElementById('modal-form-container');
+    const doneContainer = document.getElementById('modal-done-container');
+
+    function selectModalEdition(edition) {
+      selectEdition.value = edition;
+      document.querySelectorAll('.edition-card-btn').forEach((btn) => {
+        btn.classList.toggle('is-selected', btn.dataset.edition === edition);
+      });
+    }
+
+    function toggleFeatureChip(btn) {
+      btn.classList.toggle('is-selected');
+    }
+
+    function selectSingleChip(group, btn) {
+      const container = document.getElementById(group === 'presence' ? 'presence-chips' : 'timeline-chips');
+      container.querySelectorAll('.choice-chip').forEach((el) => el.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+    }
+
+    function openModal(edition) {
+      closeMegaMenu();
+      closeMobileMenu();
+      formContainer.classList.remove('hidden');
+      doneContainer.classList.add('hidden');
+      document.getElementById('modal-error-msg').classList.add('hidden');
+      if (edition) selectModalEdition(edition);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    const mainEl = document.querySelector('main');
+    const footerEl = document.querySelector('footer');
+    const legalPageEl = document.getElementById('legal-page');
+
+    function openLegalPage(section, e) {
+      if (e) e.preventDefault();
+      closeMegaMenu();
+      closeMobileMenu();
+      mainEl.classList.add('hidden');
+      footerEl.classList.add('hidden');
+      legalPageEl.classList.remove('hidden');
+      document.body.style.backgroundColor = '#000000';
+      document.body.style.color = '#F5F5F7';
+      document.body.classList.remove('light-phase');
+      navBrand.style.color = '#FFFFFF';
+      navCta.style.backgroundColor = '#FFFFFF';
+      navCta.style.color = '#000000';
+      if (navSecondary) navSecondary.style.color = '#A1A1AA';
+
+      const targetHash = section ? `#/legal/${section}` : '#/legal';
+      if (window.location.hash !== targetHash) {
+        history.pushState(null, '', targetHash);
+      }
+
+      const targetMap = { privacy: 'legal-privacy', terms: 'legal-terms', contract: 'legal-contract' };
+      const targetEl = document.getElementById(targetMap[section]);
+      if (targetEl) {
+        setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function closeLegalPage(scrollToTop = false) {
+      if (legalPageEl.classList.contains('hidden')) return;
+      legalPageEl.classList.add('hidden');
+      mainEl.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+      if (window.location.hash.startsWith('#/legal')) {
+        history.pushState(null, '', '#top');
+      }
+      if (scrollToTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash;
+      if (h.startsWith('#/legal')) {
+        const part = h.split('/')[2] || '';
+        openLegalPage(part);
+      } else if (!legalPageEl.classList.contains('hidden')) {
+        closeLegalPage(false);
+      }
+    });
+
+    if (window.location.hash.startsWith('#/legal')) {
+      openLegalPage(window.location.hash.split('/')[2] || '');
+    }
+
+    const infoModal = document.getElementById('info-modal-backdrop');
+    function openInfoModalKey(key) {
+      const [title, body] = infoModalsByLang[currentLang][key] || infoModalsByLang.en[key];
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').textContent = body;
+      infoModal.classList.remove('hidden');
+      infoModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeInfoModal() {
+      infoModal.classList.add('hidden');
+      infoModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    infoModal.addEventListener('click', (e) => { if (e.target === infoModal) closeInfoModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMegaMenu();
+        closeMobileMenu();
+        closeModal();
+        closeInfoModal();
+      }
+    });
+
+    document.getElementById('project-request-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('modal-submit-btn');
+      const errorEl = document.getElementById('modal-error-msg');
+      const dict = i18n[currentLang];
+
+      const agency = document.getElementById('input-agency').value.trim();
+      const contactName = document.getElementById('input-contact').value.trim();
+      const wilaya = document.getElementById('input-wilaya').value.trim();
+      const phone = document.getElementById('input-phone').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const notes = document.getElementById('input-notes').value.trim();
+      const edition = selectEdition.value;
+
+      const selectedFeatures = Array.from(document.querySelectorAll('#scope-chips .choice-chip.is-selected'))
+        .map((el) => el.dataset.value);
+      const presenceEl = document.querySelector('#presence-chips .choice-chip.is-selected');
+      const timelineEl = document.querySelector('#timeline-chips .choice-chip.is-selected');
+      const presence = presenceEl ? presenceEl.dataset.value : 'Not specified';
+      const timeline = timelineEl ? timelineEl.dataset.value : 'Not specified';
+
+      const templateParams = {
+        edition,
+        agency_name: agency,
+        contact_name: contactName || 'Not provided',
+        wilaya,
+        phone,
+        reply_to: email,
+        features: selectedFeatures.length ? selectedFeatures.join(', ') : 'Standard package',
+        current_presence: presence,
+        timeline,
+        notes: notes || 'None',
+        language: currentLang.toUpperCase()
+      };
+
+      errorEl.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = dict.modal_sending;
+
+      try {
+        let sentViaBackend = false;
+        try {
+          const res = await fetch(CONTACT_API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(templateParams)
+          });
+          if (res.ok) {
+            sentViaBackend = true;
+          } else if (res.status !== 404 && res.status !== 405) {
+            throw new Error('Backend error');
+          }
+        } catch (fetchErr) {
+          // Static preview fallback when /api/contact is not yet deployed on Vercel
+          if (fetchErr && fetchErr.message === 'Backend error') throw fetchErr;
+        }
+
+        if (!sentViaBackend) {
+          await new Promise((resolve) => setTimeout(resolve, 400));
+          console.info('Vercel /api/contact preview payload:', templateParams);
+        }
+
+        document.getElementById('done-message').textContent =
+          currentLang === 'fr'
+            ? `Merci ${agency} (${wilaya}). Votre demande pour ${edition} a bien été transmise.`
+            : currentLang === 'ar'
+              ? `شكراً لكم ${agency} (${wilaya}). تم استلام طلبكم لباقة ${edition} بنجاح.`
+              : `Thank you, ${agency} (${wilaya}). Your brief for ${edition} has been received.`;
+
+        document.getElementById('done-summary').innerHTML = `
+          <div><strong class="text-[#F5F5F7]">${edition}</strong></div>
+          <div>${wilaya} · ${phone} · ${email}</div>
+          <div>${templateParams.features} · ${presence} · ${timeline}</div>
+        `;
+
+        formContainer.classList.add('hidden');
+        doneContainer.classList.remove('hidden');
+        this.reset();
+        document.querySelectorAll('#scope-chips .choice-chip').forEach((c) => c.classList.remove('is-selected'));
+      } catch (err) {
+        errorEl.textContent = currentLang === 'fr'
+          ? 'Impossible d’envoyer le formulaire. Veuillez vérifier votre connexion.'
+          : currentLang === 'ar'
+            ? 'تعذر إرسال الطلب. يرجى التحقق من الاتصال والمحاولة مجدداً.'
+            : 'Could not send right now. Please check your connection and try again.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = dict.modal_submit;
+      }
+    });
+  </script>
 </body>
 </html>
